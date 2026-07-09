@@ -40,6 +40,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // 静的アセットと /auth/callback は対象外（コールバックはセッション確立前のため）
-  matcher: ["/((?!_next/static|_next/image|favicon\\.ico|logo-ab\\.png|auth/callback).*)"],
+  // 静的アセットと /auth/*（OAuth コールバック・招待受諾・パスワード設定）は対象外。
+  // /auth/set-password は MFA 登録前に通す必要があるため、ページ側でセッション有無を確認する
+  matcher: ["/((?!_next/static|_next/image|favicon\\.ico|logo-ab\\.png|auth/).*)"],
 };
