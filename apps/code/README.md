@@ -1,0 +1,54 @@
+# アグリブリッジ 名刺管理アプリ
+
+社内の名刺を写真 OCR で登録・共有・検索する Next.js アプリ。仕様は `../../docs/` の設計書一式を正とする。
+
+## 構成
+
+- Next.js 16 (App Router, TypeScript) + Tailwind CSS v4
+- Supabase (Postgres / Auth / Storage) — 認証は Google OAuth + メール/パスワード、MFA は TOTP 必須
+- Claude API (Haiku, vision) — 名刺画像の項目抽出
+
+設計書からの実装上の差異（機能は同一）:
+
+- `src/middleware.ts` → `src/proxy.ts`（Next.js 16 で Middleware が Proxy に改称されたため）
+- `tailwind.config.ts` → `src/app/globals.css` の `@theme`（Tailwind v4 の CSS ベース設定）
+
+## セットアップ
+
+1. Supabase プロジェクトを作成し、SQL エディタで `supabase/schema.sql` を適用
+2. Supabase ダッシュボードで以下を設定
+   - Authentication → Providers: Google OAuth（Google Cloud Console のクライアント ID / シークレット）
+   - Authentication → Sign In / Up: メールのセルフサインアップを無効化
+   - MFA: TOTP を有効化
+3. `.env.local.example` をコピーして `.env.local` を作成し、値を設定
+4. 依存関係のインストールと起動
+
+```bash
+npm install
+npm run dev
+```
+
+5. 初代 admin の付与（初回ログイン後に SQL エディタで実行）
+
+```sql
+update profiles set role = 'admin' where id = '<ユーザーID>';
+```
+
+## 検証コマンド
+
+```bash
+npm run typecheck   # 型チェック
+npm run lint        # ESLint
+npm run test        # 単体テスト（vitest）
+npm run build       # 本番ビルド
+```
+
+## デプロイ（Vercel）
+
+- Root Directory: `apps/code`
+- 環境変数: `.env.local.example` の 5 変数を設定（`SUPABASE_SERVICE_ROLE_KEY` と `ANTHROPIC_API_KEY` はサーバー専用）
+
+## 既知の制約
+
+- `npm audit` の moderate 2 件は Next.js 同梱 postcss の上流問題（ビルド時のみ・アプリ実行時影響なし）。Next.js の更新で解消予定
+- 名刺登録を確定せず離脱した場合、アップロード済み画像が Storage に残る（設計書どおり MVP では許容）
