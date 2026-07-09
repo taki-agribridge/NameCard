@@ -125,6 +125,56 @@ export async function createCard(formData: FormData): Promise<CreateCardResult> 
   redirect(`/cards/${card.id}`);
 }
 
+// 名刺更新（docs/03 §4.3）: card_tags は delete-insert で洗い替え。重複チェックは登録時のみ
+export async function updateCard(id: string, formData: FormData): Promise<CreateCardResult> {
+  const parsed = parseCardForm(formData);
+  if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error) };
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "権限がありません" };
+
+  const { tags, ...fields } = parsed.data;
+  const { error: updateError } = await supabase.from("cards").update(fields).eq("id", id);
+  if (updateError) return { error: "保存に失敗しました" };
+
+  const { error: clearError } = await supabase.from("card_tags").delete().eq("card_id", id);
+  if (!clearError) await attachTags(supabase, id, tags);
+
+  revalidatePath("/");
+  revalidatePath(`/cards/${id}`);
+  redirect(`/cards/${id}`);
+}
+
+// 名刺削除（docs/03 §4.3）
+export async function deleteCard(id: string): Promise<{ error: string } | never> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "権限がありません" };
+
+  const { data: row, error: selectError } = await supabase
+    .from("cards")
+    .select("image_path")
+    .eq("id", id)
+    .single();
+  if (selectError || !row) return { error: "削除に失敗しました" };
+
+  const { error: deleteError } = await supabase.from("cards").delete().eq("id", id);
+  if (deleteError) return { error: "削除に失敗しました" };
+
+  if (row.image_path) {
+    // 画像削除の失敗は名刺削除の成功を妨げない（孤児画像は許容）
+    await supabase.storage.from("card-images").remove([row.image_path]);
+  }
+
+  revalidatePath("/");
+  redirect("/");
+}
+
 export type BulkDeleteResult = { deletedCount: number } | { error: string };
 
 // 一括削除（docs/03 §4.3）
