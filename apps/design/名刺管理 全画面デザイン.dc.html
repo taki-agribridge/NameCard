@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#EDF2EE;}
+  body{font-family:'Noto Sans JP',sans-serif;color:#1A2A2A;-webkit-font-smoothing:antialiased;}
+  a{color:#005874;text-decoration:none;}
+  a:hover{color:#2E7D32;}
+  *{box-sizing:border-box;}
+</style>
+</helmet>
+<section style="padding:56px 56px 0;display:flex;flex-direction:column;gap:88px;min-width:1560px;">
+
+  <!-- ============ TURN 2: ADMIN ============ -->
+  <div style="max-width:1200px;display:flex;flex-direction:column;gap:12px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;color:#2E7D32;">TURN 2 — ADMIN (/admin)</div>
+    <div style="font-size:32px;font-weight:900;color:#005874;letter-spacing:-.02em;">管理画面（A1〜A6）— PCのみ</div>
+    <div style="font-size:14px;line-height:1.9;color:#42524D;max-width:880px;">
+      管理者ロール＋MFA検証済みセッション専用。誤操作防止が主役：<b>無効化（可逆・推奨）と削除（不可逆）を常に対で提示</b>し、削除はメール再入力の2段階。自分自身への操作は不可。フェーズ2（タグ管理・監査ログ）はタブに居場所だけ確保。
+    </div>
+  </div>
+
+  <!-- 2a user list -->
+  <div id="2a" style="display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;align-items:baseline;gap:16px;">
+      <a href="#2a" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;background:#005874;color:#fff;padding:4px 10px;border-radius:6px;">2a</a>
+      <div style="font-size:24px;font-weight:900;color:#005874;">ユーザー一覧（A2）＝ 管理ホーム</div>
+      <div style="font-size:13px;color:#5C6B66;">状態・MFA・最終ログインを一望。自分の行は操作不可。</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">PC · 1440 — /admin/users（行メニュー展開状態）</div>
+      <div style="width:1440px;border-radius:14px;box-shadow:0 12px 32px rgba(0,88,116,.10);overflow:hidden;background:#F7FAF7;border:1px solid #DCE7DE;">
+        <!-- admin header -->
+        <div style="height:60px;background:#fff;border-bottom:1px solid #DCE7DE;display:flex;align-items:center;padding:0 28px;gap:14px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="assets/logo-ab.png" alt="Agri Bridge" style="width:30px;height:30px;object-fit:contain;">
+            <div style="font-weight:900;font-size:15px;color:#005874;">アグリブリッジ 名刺管理</div>
+          </div>
+          <span style="font-size:11px;font-weight:700;color:#fff;background:#005874;border-radius:6px;padding:4px 10px;letter-spacing:.08em;">管理画面</span>
+          <div style="flex:1;"></div>
+          <a href="#1b" style="font-size:13px;color:#005874;">← アプリに戻る</a>
+          <div style="display:flex;align-items:center;gap:8px;padding-left:16px;border-left:1px solid #DCE7DE;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#EAF3EC;color:#2E7D32;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">田</div>
+            <div style="font-size:13px;color:#42524D;">田中 <span style="font-size:11px;color:#8A968F;">admin</span></div>
+          </div>
+        </div>
+        <!-- admin tabs -->
+        <div style="background:#fff;border-bottom:1px solid #DCE7DE;display:flex;align-items:flex-end;padding:0 28px;gap:26px;">
+          <div style="padding:12px 2px 10px;font-size:14px;font-weight:700;color:#2E7D32;border-bottom:3px solid #2E7D32;">ユーザー</div>
+          <div style="padding:12px 2px 13px;font-size:14px;color:#B7C6BB;display:flex;align-items:center;gap:6px;">タグ<span style="font-size:10px;font-family:'IBM Plex Mono',monospace;border:1px solid #DCE7DE;border-radius:5px;padding:1px 6px;">Phase 2</span></div>
+          <div style="padding:12px 2px 13px;font-size:14px;color:#B7C6BB;display:flex;align-items:center;gap:6px;">監査ログ<span style="font-size:10px;font-family:'IBM Plex Mono',monospace;border:1px solid #DCE7DE;border-radius:5px;padding:1px 6px;">Phase 2</span></div>
+        </div>
+        <div style="padding:24px 28px 32px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="font-size:24px;font-weight:900;color:#005874;">ユーザー管理</div>
+            <div style="font-size:13px;color:#5C6B66;">全 <span style="font-weight:700;color:#1A2A2A;font-variant-numeric:tabular-nums;">5</span> 名（有効 3 · 招待中 1 · 無効 1）</div>
+            <div style="flex:1;"></div>
+            <button style="height:42px;padding:0 24px;border:none;border-radius:10px;background:#F57C00;color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;box-shadow:0 6px 16px rgba(245,124,0,.3);display:flex;align-items:center;gap:8px;cursor:pointer;"><span style="font-size:17px;line-height:1;">＋</span>メンバーを招待</button>
+          </div>
+          <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;">
+            <div style="display:grid;grid-template-columns:1.4fr 130px 150px 150px 190px 120px;padding:0 20px;height:42px;align-items:center;background:#EAF3EC;font-size:12px;font-weight:700;color:#005874;border-radius:12px 12px 0 0;">
+              <div>ユーザー</div><div>ロール</div><div>状態</div><div>2段階認証</div><div>最終ログイン</div><div style="text-align:right;">操作</div>
+            </div>
+            <!-- self -->
+            <div style="display:grid;grid-template-columns:1.4fr 130px 150px 150px 190px 120px;padding:0 20px;height:64px;align-items:center;border-top:1px solid #EDF3EE;">
+              <div style="display:flex;align-items:center;gap:12px;"><div style="width:34px;height:34px;border-radius:50%;background:#EAF3EC;color:#2E7D32;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;">田</div><div><div style="font-size:14px;font-weight:700;">田中 誠 <span style="font-size:11px;font-weight:700;color:#005874;background:#E8F1F5;border-radius:5px;padding:1px 7px;margin-left:4px;">あなた</span></div><div style="font-size:12px;color:#8A968F;">m.tanaka@agribridge.co.jp</div></div></div>
+              <div><span style="font-size:12px;font-weight:700;color:#005874;background:#E8F1F5;border-radius:999px;padding:3px 12px;">admin</span></div>
+              <div><span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#2E7D32;font-weight:500;"><span style="width:7px;height:7px;border-radius:50%;background:#2E7D32;"></span>有効</span></div>
+              <div style="font-size:12px;color:#2E7D32;">✓ 登録済み</div>
+              <div style="font-size:13px;color:#42524D;font-variant-numeric:tabular-nums;">2026/07/09 09:12</div>
+              <div style="text-align:right;font-size:12px;color:#B7C6BB;">操作不可</div>
+            </div>
+            <!-- member with menu open -->
+            <div style="display:grid;grid-template-columns:1.4fr 130px 150px 150px 190px 120px;padding:0 20px;height:64px;align-items:center;border-top:1px solid #EDF3EE;background:#F4F9F5;position:relative;">
+              <div style="display:flex;align-items:center;gap:12px;"><div style="width:34px;height:34px;border-radius:50%;background:#EAF3EC;color:#2E7D32;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;">石</div><div><div style="font-size:14px;font-weight:700;">石井 彩</div><div style="font-size:12px;color:#8A968F;">a.ishii@agribridge.co.jp</div></div></div>
+              <div><span style="font-size:12px;color:#42524D;background:#EDF3EE;border-radius:999px;padding:3px 12px;">member</span></div>
+              <div><span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#2E7D32;font-weight:500;"><span style="width:7px;height:7px;border-radius:50%;background:#2E7D32;"></span>有効</span></div>
+              <div style="font-size:12px;color:#2E7D32;">✓ 登録済み</div>
+              <div style="font-size:13px;color:#42524D;font-variant-numeric:tabular-nums;">2026/07/08 17:20</div>
+              <div style="text-align:right;"><span style="display:inline-flex;width:32px;height:32px;border-radius:8px;background:#fff;border:1px solid #2E7D32;color:#2E7D32;align-items:center;justify-content:center;font-weight:900;letter-spacing:1px;">…</span></div>
+              <!-- menu -->
+              <div style="position:absolute;right:20px;top:52px;width:200px;background:#fff;border:1px solid #DCE7DE;border-radius:10px;box-shadow:0 16px 40px rgba(0,40,50,.18);padding:6px;z-index:5;display:flex;flex-direction:column;">
+                <div style="padding:9px 12px;font-size:13px;color:#1A2A2A;border-radius:7px;cursor:pointer;" style-hover="background:#F4F9F5;">表示名・ロールを編集</div>
+                <div style="padding:9px 12px;font-size:13px;color:#1A2A2A;border-radius:7px;cursor:pointer;" style-hover="background:#F4F9F5;">無効化（ログイン停止）</div>
+                <div style="height:1px;background:#EDF3EE;margin:4px 8px;"></div>
+                <div style="padding:9px 12px;font-size:13px;color:#C62828;border-radius:7px;cursor:pointer;" style-hover="background:#FDF1F0;">削除…</div>
+              </div>
+            </div>
+            <!-- member no MFA -->
+            <div style="display:grid;grid-template-columns:1.4fr 130px 150px 150px 190px 120px;padding:0 20px;height:64px;align-items:center;border-top:1px solid #EDF3EE;">
+              <div style="display:flex;align-items:center;gap:12px;"><div style="width:34px;height:34px;border-radius:50%;background:#EAF3EC;color:#2E7D32;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;">佐</div><div><div style="font-size:14px;font-weight:700;">佐々木 純</div><div style="font-size:12px;color:#8A968F;">j.sasaki@agribridge.co.jp</div></div></div>
+              <div><span style="font-size:12px;color:#42524D;background:#EDF3EE;border-radius:999px;padding:3px 12px;">member</span></div>
+              <div><span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#2E7D32;font-weight:500;"><span style="width:7px;height:7px;border-radius:50%;background:#2E7D32;"></span>有効</span></div>
+              <div style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#8A5300;"><span style="width:13px;height:13px;border-radius:50%;background:#F57C00;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;">!</span>未登録</div>
+              <div style="font-size:13px;color:#42524D;font-variant-numeric:tabular-nums;">2026/07/01 11:03</div>
+              <div style="text-align:right;"><span style="display:inline-flex;width:32px;height:32px;border-radius:8px;background:#fff;border:1px solid #C7D6CB;color:#42524D;align-items:center;justify-content:center;font-weight:900;letter-spacing:1px;cursor:pointer;">…</span></div>
+            </div>
+            <!-- invited -->
+            <div style="display:grid;grid-template-columns:1.4fr 130px 150px 150px 190px 120px;padding:0 20px;height:64px;align-items:center;border-top:1px solid #EDF3EE;">
+              <div style="display:flex;align-items:center;gap:12px;"><div style="width:34px;height:34px;border-radius:50%;background:#F2F7F3;border:1.5px dashed #9DBBA3;color:#8A968F;font-size:13px;display:flex;align-items:center;justify-content:center;">✉</div><div><div style="font-size:14px;font-weight:700;color:#42524D;">（招待中）</div><div style="font-size:12px;color:#8A968F;">y.mori@agribridge.co.jp</div></div></div>
+              <div><span style="font-size:12px;color:#42524D;background:#EDF3EE;border-radius:999px;padding:3px 12px;">member</span></div>
+              <div><span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#005874;font-weight:500;"><span style="width:7px;height:7px;border-radius:50%;background:#005874;"></span>招待中</span></div>
+              <div style="font-size:12px;color:#8A968F;">—</div>
+              <div style="font-size:13px;color:#8A968F;">招待送信 2026/07/07</div>
+              <div style="text-align:right;"><button style="height:32px;padding:0 14px;border:1px solid #2E7D32;border-radius:8px;background:#fff;color:#2E7D32;font-size:12px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;">再送</button></div>
+            </div>
+            <!-- disabled -->
+            <div style="display:grid;grid-template-columns:1.4fr 130px 150px 150px 190px 120px;padding:0 20px;height:64px;align-items:center;border-top:1px solid #EDF3EE;background:#FAFBFA;">
+              <div style="display:flex;align-items:center;gap:12px;opacity:.55;"><div style="width:34px;height:34px;border-radius:50%;background:#EDF3EE;color:#8A968F;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;">畑</div><div><div style="font-size:14px;font-weight:700;">畑 健吾</div><div style="font-size:12px;color:#8A968F;">k.hata@agribridge.co.jp</div></div></div>
+              <div style="opacity:.55;"><span style="font-size:12px;color:#42524D;background:#EDF3EE;border-radius:999px;padding:3px 12px;">member</span></div>
+              <div><span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#8A968F;font-weight:500;"><span style="width:7px;height:7px;border-radius:50%;background:#B7C6BB;"></span>無効</span></div>
+              <div style="font-size:12px;color:#8A968F;opacity:.55;">✓ 登録済み</div>
+              <div style="font-size:13px;color:#8A968F;font-variant-numeric:tabular-nums;">2026/05/30 08:44</div>
+              <div style="text-align:right;"><button style="height:32px;padding:0 14px;border:1px solid #C7D6CB;border-radius:8px;background:#fff;color:#42524D;font-size:12px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;">再有効化</button></div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:#8A968F;">削除されたユーザーが登録した名刺は残り、登録者は「退職済みユーザー」と表示されます。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2b-2e dialogs & gates -->
+  <div id="2b" style="display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;align-items:baseline;gap:16px;">
+      <a href="#2b" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;background:#005874;color:#fff;padding:4px 10px;border-radius:6px;">2b</a>
+      <div style="font-size:24px;font-weight:900;color:#005874;">招待・編集・無効化・削除（A3〜A6）とアクセス制御（A1）</div>
+    </div>
+    <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;">
+
+      <!-- invite modal -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">A3 — メンバーを招待</div>
+        <div style="width:460px;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,40,50,.25);padding:28px;display:flex;flex-direction:column;gap:18px;">
+          <div style="font-size:19px;font-weight:900;color:#005874;">メンバーを招待</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;font-weight:700;color:#005874;">メールアドレス</label>
+            <input value="y.mori@agribridge.co.jp" style="height:44px;border:1.5px solid #C7D6CB;border-radius:10px;padding:0 14px;font-size:14px;outline:none;font-family:'Noto Sans JP',sans-serif;" style-focus="border-color:#2E7D32;box-shadow:0 0 0 3px rgba(46,125,50,.18);">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label style="font-size:12px;font-weight:700;color:#005874;">ロール</label>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <label style="display:flex;gap:10px;align-items:flex-start;border:1.5px solid #2E7D32;border-radius:10px;padding:12px 14px;background:#F4F9F5;cursor:pointer;">
+                <span style="width:18px;height:18px;border-radius:50%;border:5px solid #2E7D32;background:#fff;flex-shrink:0;margin-top:1px;"></span>
+                <span><span style="font-size:13px;font-weight:700;">member（通常メンバー）</span><br><span style="font-size:11px;color:#5C6B66;">名刺の閲覧・登録・編集・削除ができます</span></span>
+              </label>
+              <label style="display:flex;gap:10px;align-items:flex-start;border:1.5px solid #C7D6CB;border-radius:10px;padding:12px 14px;cursor:pointer;" style-hover="border-color:#2E7D32;">
+                <span style="width:18px;height:18px;border-radius:50%;border:1.5px solid #C7D6CB;background:#fff;flex-shrink:0;margin-top:1px;"></span>
+                <span><span style="font-size:13px;font-weight:700;">admin（管理者）</span><br><span style="font-size:11px;color:#5C6B66;">加えてこの管理画面でメンバーを管理できます</span></span>
+              </label>
+            </div>
+          </div>
+          <div style="background:#EAF3EC;border-radius:10px;padding:10px 14px;font-size:12px;color:#42524D;line-height:1.7;">招待メールからパスワード設定または Google でログインし、2段階認証を登録すると利用開始になります。</div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button style="height:44px;padding:0 20px;border:1px solid #C7D6CB;border-radius:10px;background:#fff;color:#42524D;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">キャンセル</button>
+            <button style="height:44px;padding:0 24px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;" style-hover="background:#256628;">招待メールを送信</button>
+          </div>
+        </div>
+        <div style="width:360px;background:#1A2A2A;border-radius:12px;padding:13px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.3);margin-top:6px;"><div style="width:20px;height:20px;border-radius:50%;background:#2E7D32;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</div><div style="font-size:13px;color:#fff;">招待メールを送信しました</div></div>
+      </div>
+
+      <!-- edit modal -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">A4 — 表示名・ロールを編集</div>
+        <div style="width:460px;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,40,50,.25);padding:28px;display:flex;flex-direction:column;gap:18px;">
+          <div>
+            <div style="font-size:19px;font-weight:900;color:#005874;">ユーザーを編集</div>
+            <div style="font-size:12px;color:#8A968F;margin-top:4px;">a.ishii@agribridge.co.jp（メールアドレスは変更できません）</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;font-weight:700;color:#005874;">表示名</label>
+            <input value="石井 彩" style="height:44px;border:1.5px solid #C7D6CB;border-radius:10px;padding:0 14px;font-size:14px;font-weight:700;outline:none;font-family:'Noto Sans JP',sans-serif;">
+            <div style="font-size:11px;color:#8A968F;">名刺の「登録者」として表示される名前です。</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;font-weight:700;color:#005874;">ロール</label>
+            <div style="display:flex;gap:8px;">
+              <span style="flex:1;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #2E7D32;border-radius:10px;background:#F4F9F5;font-size:13px;font-weight:700;color:#2E7D32;">member</span>
+              <span style="flex:1;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #C7D6CB;border-radius:10px;background:#fff;font-size:13px;color:#42524D;cursor:pointer;" style-hover="border-color:#2E7D32;">admin</span>
+            </div>
+            <div style="font-size:11px;color:#8A968F;">自分自身のロールを member に下げることはできません。</div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button style="height:44px;padding:0 20px;border:1px solid #C7D6CB;border-radius:10px;background:#fff;color:#42524D;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">キャンセル</button>
+            <button style="height:44px;padding:0 24px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">変更を保存</button>
+          </div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;margin-top:12px;">A5 — 無効化（可逆）</div>
+        <div style="width:460px;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,40,50,.25);padding:26px;display:flex;flex-direction:column;gap:14px;">
+          <div style="font-size:17px;font-weight:900;">石井 彩 さんを無効化しますか？</div>
+          <div style="font-size:13px;line-height:1.8;color:#42524D;">ログインできなくなり、現在のセッションも失効します。登録済みの名刺データはそのまま残ります。<b>いつでも再有効化できます。</b></div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button style="height:42px;padding:0 20px;border:1px solid #C7D6CB;border-radius:10px;background:#fff;color:#42524D;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">キャンセル</button>
+            <button style="height:42px;padding:0 20px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">無効化する</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- delete 2-step -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">A6 — 削除（不可逆・2段階確認）</div>
+        <div style="width:500px;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,40,50,.25);padding:28px;display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:19px;font-weight:900;color:#1A2A2A;">畑 健吾 さんのアカウントを削除</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;border:1.5px solid #C7D6CB;border-radius:10px;padding:12px 14px;">
+              <span style="font-size:12px;font-weight:700;color:#2E7D32;background:#EAF3EC;border-radius:5px;padding:2px 8px;flex-shrink:0;">推奨</span>
+              <div style="font-size:12px;line-height:1.7;color:#42524D;"><b style="color:#1A2A2A;">無効化</b>ならログインだけを止められます（可逆）。退社時はまず無効化し、一定期間後の削除をおすすめします。<a href="#2b" style="font-weight:700;">無効化に切り替える</a></div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;border:1.5px solid #E9B8B4;border-radius:10px;padding:12px 14px;background:#FDF6F5;">
+              <span style="font-size:12px;font-weight:700;color:#fff;background:#C62828;border-radius:5px;padding:2px 8px;flex-shrink:0;">不可逆</span>
+              <div style="font-size:12px;line-height:1.7;color:#42524D;"><b style="color:#8C2320;">削除</b>するとアカウントは元に戻せません。この人が登録した名刺 <b>42件は残り</b>、登録者は「退職済みユーザー」と表示されます。</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;font-weight:700;color:#1A2A2A;">確認のため、対象のメールアドレスを入力してください</label>
+            <input value="k.hata@agribridge.co.jp" style="height:44px;border:1.5px solid #C62828;border-radius:10px;padding:0 14px;font-size:14px;font-family:'IBM Plex Mono',monospace;outline:none;box-shadow:0 0 0 3px rgba(198,40,40,.10);">
+            <div style="font-size:11px;color:#2E7D32;">✓ 一致しました</div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button style="height:44px;padding:0 20px;border:1px solid #C7D6CB;border-radius:10px;background:#fff;color:#42524D;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">キャンセル</button>
+            <button style="height:44px;padding:0 24px;border:none;border-radius:10px;background:#C62828;color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">完全に削除する</button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#5C6B66;width:500px;line-height:1.7;">※ メールアドレスが一致するまで「完全に削除する」は無効（淡色）のまま。自分自身は削除・無効化・降格とも不可。</div>
+      </div>
+
+      <!-- access control states -->
+      <div style="display:flex;flex-direction:column;gap:28px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">A1 — MFA未検証セッション（aal2要求）</div>
+          <div style="width:440px;background:#fff;border:1px solid #DCE7DE;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 24px rgba(0,88,116,.10);">
+            <img src="assets/logo-ab.png" alt="Agri Bridge" style="width:34px;height:34px;object-fit:contain;">
+            <div style="font-size:17px;font-weight:900;color:#005874;">2段階認証の確認</div>
+            <div style="font-size:12px;color:#5C6B66;line-height:1.7;">管理画面に入るには、認証アプリの6桁コードを入力してください。</div>
+            <div style="display:flex;gap:8px;">
+              <span style="width:48px;height:56px;border:1.5px solid #2E7D32;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;">7</span>
+              <span style="width:48px;height:56px;border:1.5px solid #2E7D32;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;">3</span>
+              <span style="width:48px;height:56px;border:1.5px solid #C7D6CB;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;"></span>
+              <span style="width:48px;height:56px;border:1.5px solid #C7D6CB;border-radius:10px;"></span>
+              <span style="width:48px;height:56px;border:1.5px solid #C7D6CB;border-radius:10px;"></span>
+              <span style="width:48px;height:56px;border:1.5px solid #C7D6CB;border-radius:10px;"></span>
+            </div>
+            <button style="height:46px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">確認して管理画面へ</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">A1 — member が /admin にアクセス（403）</div>
+          <div style="width:440px;background:#fff;border:1px solid #DCE7DE;border-radius:14px;padding:32px 28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:0 8px 24px rgba(0,88,116,.10);">
+            <img src="assets/logo-ab.png" alt="Agri Bridge" style="width:40px;height:40px;object-fit:contain;">
+            <div style="font-size:16px;font-weight:900;color:#005874;">このページは管理者専用です</div>
+            <div style="font-size:12px;color:#5C6B66;line-height:1.7;">アクセス権が必要な場合は管理者にお問い合わせください。</div>
+            <button style="height:42px;padding:0 22px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">名刺一覧に戻る</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">本体側 — 退職済みユーザーの表示</div>
+          <div style="width:440px;background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+            <div style="font-size:12px;color:#8A968F;">登録：<span style="color:#42524D;">退職済みユーザー</span>（2026/03/12 14:05）· 最終更新：田中</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="height:1px;background:#D8E4DA;margin:8px 0 0;"></div>
+
+
+  <!-- ============ INTRO ============ -->
+  <div style="max-width:1200px;display:flex;flex-direction:column;gap:16px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;color:#2E7D32;">AGRIBRIDGE INTERNAL TOOL</div>
+    <div style="font-size:40px;font-weight:900;color:#005874;letter-spacing:-.02em;line-height:1.2;">名刺管理アプリ — 全画面デザイン（PC / スマホ）</div>
+    <div style="font-size:14px;line-height:1.9;color:#42524D;max-width:880px;">
+      唯一の仕事は「商談・連絡の前に、必要な名刺を確実に見つけ出せること」。データ画面は白＋淡ミントで静かに保ち、
+      グラデはログインのみ。大胆さは <a href="#1d" style="font-weight:700;">1d OCR確認画面</a> に集中させた。
+      Forest Green＝主要操作、Orange＝各画面1つの最重要CTA、削除は赤系で分離。
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-family:'IBM Plex Mono',monospace;">
+      <span style="padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#008194,#07AF36);color:#fff;">#008194→#07AF36</span>
+      <span style="padding:5px 12px;border-radius:999px;background:#2E7D32;color:#fff;">Forest #2E7D32</span>
+      <span style="padding:5px 12px;border-radius:999px;background:#005874;color:#fff;">Navy #005874</span>
+      <span style="padding:5px 12px;border-radius:999px;background:#F57C00;color:#fff;">Orange #F57C00</span>
+      <span style="padding:5px 12px;border-radius:999px;background:#EAF3EC;color:#1A2A2A;border:1px solid #D6E4D9;">Mint #EAF3EC</span>
+      <span style="padding:5px 12px;border-radius:999px;background:#C62828;color:#fff;">Danger #C62828</span>
+    </div>
+  </div>
+
+  <!-- ============ 1a LOGIN ============ -->
+  <div id="1a" style="display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;align-items:baseline;gap:16px;">
+      <a href="#1a" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;background:#005874;color:#fff;padding:4px 10px;border-radius:6px;">1a</a>
+      <div style="font-size:24px;font-weight:900;color:#005874;">ログイン（S1 / F1）</div>
+      <div style="font-size:13px;color:#5C6B66;">ブランドの瞬間。グラデはここだけ。エラーは具体的に。</div>
+    </div>
+    <div style="display:flex;gap:48px;flex-wrap:wrap;align-items:flex-start;">
+
+      <!-- PC login -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">PC · 1440</div>
+        <div style="width:1440px;height:860px;border-radius:14px;box-shadow:0 12px 32px rgba(0,88,116,.12);overflow:hidden;background:linear-gradient(135deg,#008194 0%,#059866 52%,#07AF36 100%);display:flex;align-items:center;justify-content:center;position:relative;">
+          <div style="position:absolute;left:56px;top:48px;display:flex;align-items:center;gap:12px;">
+            <img src="assets/logo-ab-white.png" alt="Agri Bridge" style="width:36px;height:36px;object-fit:contain;">
+            <div style="color:#fff;font-weight:700;font-size:16px;letter-spacing:.04em;">アグリブリッジ 名刺管理</div>
+          </div>
+          <div style="width:440px;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(0,40,50,.28);padding:44px 44px 40px;display:flex;flex-direction:column;gap:22px;">
+            <div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#2E7D32;margin-bottom:8px;">SIGN IN</div>
+              <div style="font-size:26px;font-weight:900;color:#005874;letter-spacing:-.01em;">ログイン</div>
+              <div style="font-size:13px;color:#5C6B66;margin-top:8px;line-height:1.7;">社内メンバー専用です。アカウントは管理者からの招待メールで発行されます。</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label style="font-size:12px;font-weight:700;color:#005874;">メールアドレス</label>
+              <input value="m.tanaka@agribridge.co.jp" style="height:46px;border:1.5px solid #C7D6CB;border-radius:10px;padding:0 14px;font-size:14px;font-family:'Noto Sans JP',sans-serif;color:#1A2A2A;outline:none;" style-focus="border-color:#2E7D32;box-shadow:0 0 0 3px rgba(46,125,50,.18);">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label style="font-size:12px;font-weight:700;color:#005874;">パスワード</label>
+              <input type="password" value="••••••••••" style="height:46px;border:1.5px solid #C7D6CB;border-radius:10px;padding:0 14px;font-size:14px;outline:none;" style-focus="border-color:#2E7D32;box-shadow:0 0 0 3px rgba(46,125,50,.18);">
+            </div>
+            <button style="height:50px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:15px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;letter-spacing:.06em;" style-hover="background:#256628;">ログインする</button>
+            <div style="font-size:12px;color:#5C6B66;line-height:1.7;">パスワードを忘れた場合は管理者に再発行を依頼してください。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SP login + error state -->
+      <div style="display:flex;gap:32px;align-items:flex-start;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">SP · 390</div>
+          <div style="width:390px;height:760px;border-radius:24px;box-shadow:0 12px 32px rgba(0,88,116,.12);overflow:hidden;background:linear-gradient(160deg,#008194 0%,#059866 55%,#07AF36 100%);display:flex;flex-direction:column;padding:0 24px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-top:76px;">
+              <img src="assets/logo-ab-white.png" alt="Agri Bridge" style="width:32px;height:32px;object-fit:contain;">
+              <div style="color:#fff;font-weight:700;font-size:15px;">アグリブリッジ 名刺管理</div>
+            </div>
+            <div style="background:#fff;border-radius:16px;box-shadow:0 20px 48px rgba(0,40,50,.28);padding:28px 24px;display:flex;flex-direction:column;gap:18px;margin-top:40px;">
+              <div style="font-size:22px;font-weight:900;color:#005874;">ログイン</div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12px;font-weight:700;color:#005874;">メールアドレス</label>
+                <input value="" placeholder="you@agribridge.co.jp" style="height:46px;border:1.5px solid #C7D6CB;border-radius:10px;padding:0 14px;font-size:14px;outline:none;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <label style="font-size:12px;font-weight:700;color:#005874;">パスワード</label>
+                <input type="password" value="" style="height:46px;border:1.5px solid #C7D6CB;border-radius:10px;padding:0 14px;font-size:14px;outline:none;">
+              </div>
+              <button style="height:50px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:15px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">ログインする</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">error — 認証失敗</div>
+          <div style="width:390px;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(0,88,116,.12);padding:24px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;background:#FDF1F0;border:1px solid #E9B8B4;border-radius:10px;padding:12px 14px;">
+              <div style="width:18px;height:18px;border-radius:50%;background:#C62828;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">!</div>
+              <div style="font-size:13px;line-height:1.7;color:#8C2320;">メールアドレスまたはパスワードが正しくありません。入力内容を確認してもう一度お試しください。</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label style="font-size:12px;font-weight:700;color:#005874;">メールアドレス</label>
+              <input value="m.tanaka@agribridge.jp" style="height:46px;border:1.5px solid #C62828;border-radius:10px;padding:0 14px;font-size:14px;outline:none;box-shadow:0 0 0 3px rgba(198,40,40,.12);">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 1b LIST ============ -->
+  <div id="1b" style="display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;align-items:baseline;gap:16px;">
+      <a href="#1b" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;background:#005874;color:#fff;padding:4px 10px;border-radius:6px;">1b</a>
+      <div style="font-size:24px;font-weight:900;color:#005874;">名刺一覧 ＝ ホーム（S2 / F3・F4・F5）</div>
+      <div style="font-size:13px;color:#5C6B66;">開いた瞬間に探せる。検索・タグ常設、テーブルはSPでカード化。</div>
+    </div>
+
+    <!-- PC list -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">PC · 1440 — 通常（128件）</div>
+      <div style="width:1440px;border-radius:14px;box-shadow:0 12px 32px rgba(0,88,116,.10);overflow:hidden;background:#F7FAF7;border:1px solid #DCE7DE;">
+        <!-- header -->
+        <div style="height:60px;background:#fff;border-bottom:1px solid #DCE7DE;display:flex;align-items:center;padding:0 28px;gap:16px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="assets/logo-ab.png" alt="Agri Bridge" style="width:30px;height:30px;object-fit:contain;">
+            <div style="font-weight:900;font-size:15px;color:#005874;letter-spacing:.02em;">アグリブリッジ 名刺管理</div>
+          </div>
+          <div style="flex:1;"></div>
+          <button style="height:40px;padding:0 22px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#256628;"><span style="font-size:17px;line-height:1;">＋</span>名刺を登録</button>
+          <div style="display:flex;align-items:center;gap:8px;padding-left:16px;border-left:1px solid #DCE7DE;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#EAF3EC;color:#2E7D32;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">田</div>
+            <div style="font-size:13px;color:#42524D;">田中</div>
+            <a href="#1b" style="font-size:12px;color:#5C6B66;margin-left:6px;">ログアウト</a>
+          </div>
+        </div>
+        <!-- toolbar -->
+        <div style="padding:24px 28px 0;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:baseline;gap:14px;">
+            <div style="font-size:24px;font-weight:900;color:#005874;letter-spacing:-.01em;">名刺一覧</div>
+            <div style="font-size:13px;color:#5C6B66;">全 <span style="font-weight:700;color:#1A2A2A;font-variant-numeric:tabular-nums;">128</span> 件</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div style="flex:0 0 460px;height:44px;background:#fff;border:1.5px solid #C7D6CB;border-radius:10px;display:flex;align-items:center;padding:0 14px;gap:10px;">
+              <div style="width:14px;height:14px;border:2px solid #5C6B66;border-radius:50%;position:relative;flex-shrink:0;"><div style="position:absolute;width:6px;height:2px;background:#5C6B66;bottom:-3px;right:-4px;transform:rotate(45deg);"></div></div>
+              <span style="font-size:14px;color:#8A968F;">氏名・ふりがな・会社名・メモで検索</span>
+              <div style="flex:1;"></div>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8A968F;border:1px solid #DCE7DE;border-radius:5px;padding:2px 6px;">/</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12px;font-weight:700;color:#005874;margin-right:2px;">タグ</span>
+              <span style="height:32px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:#2E7D32;color:#fff;font-size:13px;font-weight:500;">すべて</span>
+              <span style="height:32px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:#fff;border:1px solid #C7D6CB;color:#42524D;font-size:13px;cursor:pointer;" style-hover="border-color:#2E7D32;color:#2E7D32;">展示会</span>
+              <span style="height:32px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:#fff;border:1px solid #C7D6CB;color:#42524D;font-size:13px;cursor:pointer;" style-hover="border-color:#2E7D32;color:#2E7D32;">仕入先</span>
+              <span style="height:32px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:#fff;border:1px solid #C7D6CB;color:#42524D;font-size:13px;cursor:pointer;" style-hover="border-color:#2E7D32;color:#2E7D32;">顧客</span>
+            </div>
+            <div style="flex:1;"></div>
+            <div style="font-size:13px;color:#42524D;display:flex;align-items:center;gap:6px;">並び順<span style="height:36px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;background:#fff;border:1px solid #C7D6CB;border-radius:8px;font-size:13px;">登録日（新しい順）<span style="font-size:10px;color:#5C6B66;">▼</span></span></div>
+          </div>
+        </div>
+        <!-- table -->
+        <div style="margin:18px 28px 0;background:#fff;border:1px solid #DCE7DE;border-radius:12px;overflow:hidden;">
+          <div style="display:grid;grid-template-columns:250px 260px 250px 1fr 130px;padding:0 20px;height:42px;align-items:center;background:#EAF3EC;font-size:12px;font-weight:700;color:#005874;">
+            <div style="display:flex;align-items:center;gap:5px;">氏名 <span style="font-size:9px;color:#2E7D32;">▲</span></div>
+            <div style="display:flex;align-items:center;gap:5px;">会社名 <span style="font-size:9px;color:#B7C6BB;">▲▼</span></div>
+            <div>部署・役職</div>
+            <div>タグ</div>
+            <div style="display:flex;align-items:center;gap:5px;">登録日 <span style="font-size:9px;color:#B7C6BB;">▲▼</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:250px 260px 250px 1fr 130px;padding:0 20px;height:60px;align-items:center;border-top:1px solid #EDF3EE;cursor:pointer;" style-hover="background:#F4F9F5;">
+            <div><div style="font-size:15px;font-weight:700;">青木 誠一</div><div style="font-size:11px;color:#8A968F;">あおき せいいち</div></div>
+            <div style="font-size:14px;">株式会社グリーンフィールズ</div>
+            <div style="font-size:13px;color:#42524D;">営業本部 / 部長</div>
+            <div style="display:flex;gap:6px;"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:#EAF3EC;color:#2E7D32;font-weight:500;">顧客</span></div>
+            <div style="font-size:13px;color:#42524D;font-variant-numeric:tabular-nums;">2026/07/08</div>
+          </div>
+          <div style="display:grid;grid-template-columns:250px 260px 250px 1fr 130px;padding:0 20px;height:60px;align-items:center;border-top:1px solid #EDF3EE;cursor:pointer;" style-hover="background:#F4F9F5;">
+            <div><div style="font-size:15px;font-weight:700;">石田 みのり</div><div style="font-size:11px;color:#8A968F;">いしだ みのり</div></div>
+            <div style="font-size:14px;">みどり農機販売株式会社</div>
+            <div style="font-size:13px;color:#42524D;">東北支店 / 主任</div>
+            <div style="display:flex;gap:6px;"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:#EAF3EC;color:#2E7D32;font-weight:500;">仕入先</span></div>
+            <div style="font-size:13px;color:#42524D;font-variant-numeric:tabular-nums;">2026/07/05</div>
+          </div>
+          <div style="display:grid;grid-template-columns:250px 260px 250px 1fr 130px;padding:0 20px;height:60px;align-items:center;border-top:1px solid #EDF3EE;cursor:pointer;" style-hover="background:#F4F9F5;">
+            <div><div style="font-size:15px;font-weight:700;">大久保 隆</div><div style="font-size:11px;color:#8A968F;">おおくぼ たかし</div></div>
+            <div style="font-size:14px;">農研テクノロジーズ株式会社</div>
+            <div style="font-size:13px;color:#42524D;">研究開発部 / リーダー</div>
+            <div style="display:flex;gap:6px;"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:#EAF3EC;color:#2E7D32;font-weight:500;">展示会</span><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:#EAF3EC;color:#2E7D32;font-weight:500;">スマート農業</span></div>
+            <div style="font-size:13px;color:#42524D;font-variant-numeric:tabular-nums;">2026/07/02</div>
+          </div>
+          <div style="display:grid;grid-template-columns:250px 260px 250px 1fr 130px;padding:0 20px;height:60px;align-items:center;border-top:1px solid #EDF3EE;cursor:pointer;" style-hover="background:#F4F9F5;">
+            <div><div style="font-size:15px;font-weight:700;">木村 花奈</div><div style="font-size:11px;color:#8A968F;">きむら はな</div></div>
+            <div style="font-size:14px;">JAささかみ</div>
+            <div style="font-size:13px;color:#42524D;">営農指導課 / 課長</div>
+            <div style="display:flex;gap:6px;"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:#EAF3EC;color:#2E7D32;font-weight:500;">顧客</span></div>
+            <div style="font-size:13px;color:#42524D;font-variant-numeric:tabular-nums;">2026/06/28</div>
+          </div>
+          <div style="display:grid;grid-template-columns:250px 260px 250px 1fr 130px;padding:0 20px;height:60px;align-items:center;border-top:1px solid #EDF3EE;cursor:pointer;" style-hover="background:#F4F9F5;">
+            <div><div style="font-size:15px;font-weight:700;">佐々木 健</div><div style="font-size:11px;color:#8A968F;">ささき けん</div></div>
+            <div style="font-size:14px;">北都物流株式会社</div>
+            <div style="font-size:13px;color:#42524D;">輸送企画部</div>
+            <div style="display:flex;gap:6px;"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:#EAF3EC;color:#2E7D32;font-weight:500;">仕入先</span></div>
+            <div style="font-size:13px;color:#42524D;font-variant-numeric:tabular-nums;">2026/06/25</div>
+          </div>
+          <div style="display:grid;grid-template-columns:250px 260px 250px 1fr 130px;padding:0 20px;height:60px;align-items:center;border-top:1px solid #EDF3EE;cursor:pointer;" style-hover="background:#F4F9F5;">
+            <div><div style="font-size:15px;font-weight:700;">中山 由紀</div><div style="font-size:11px;color:#8A968F;">なかやま ゆき</div></div>
+            <div style="font-size:14px;">県立農業大学校</div>
+            <div style="font-size:13px;color:#42524D;">地域連携室 / 准教授</div>
+            <div style="display:flex;gap:6px;"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:#EAF3EC;color:#2E7D32;font-weight:500;">産官学</span></div>
+            <div style="font-size:13px;color:#42524D;font-variant-numeric:tabular-nums;">2026/06/20</div>
+          </div>
+          <div style="display:grid;grid-template-columns:250px 260px 250px 1fr 130px;padding:0 20px;height:60px;align-items:center;border-top:1px solid #EDF3EE;cursor:pointer;" style-hover="background:#F4F9F5;">
+            <div><div style="font-size:15px;font-weight:700;">藤本 大地</div><div style="font-size:11px;color:#8A968F;">ふじもと だいち</div></div>
+            <div style="font-size:14px;">株式会社ソイルワークス</div>
+            <div style="font-size:13px;color:#42524D;">土壌分析グループ / 係長</div>
+            <div style="display:flex;gap:6px;"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:#EAF3EC;color:#2E7D32;font-weight:500;">展示会</span></div>
+            <div style="font-size:13px;color:#42524D;font-variant-numeric:tabular-nums;">2026/06/18</div>
+          </div>
+        </div>
+        <!-- pagination -->
+        <div style="display:flex;align-items:center;padding:16px 28px 24px;gap:8px;">
+          <div style="font-size:12px;color:#5C6B66;font-variant-numeric:tabular-nums;">1–20 / 128件</div>
+          <div style="flex:1;"></div>
+          <button style="height:34px;padding:0 14px;border:1px solid #C7D6CB;border-radius:8px;background:#fff;font-size:13px;color:#8A968F;font-family:'Noto Sans JP',sans-serif;">前へ</button>
+          <span style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#2E7D32;color:#fff;font-size:13px;font-weight:700;">1</span>
+          <span style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#fff;border:1px solid #C7D6CB;font-size:13px;color:#42524D;cursor:pointer;">2</span>
+          <span style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#fff;border:1px solid #C7D6CB;font-size:13px;color:#42524D;cursor:pointer;">3</span>
+          <span style="font-size:13px;color:#8A968F;">…</span>
+          <span style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#fff;border:1px solid #C7D6CB;font-size:13px;color:#42524D;cursor:pointer;">7</span>
+          <button style="height:34px;padding:0 14px;border:1px solid #C7D6CB;border-radius:8px;background:#fff;font-size:13px;color:#42524D;font-family:'Noto Sans JP',sans-serif;cursor:pointer;">次へ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- List states + SP -->
+    <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;">
+      <!-- SP list -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">SP · 390 — カード型リスト</div>
+        <div style="width:390px;height:800px;border-radius:24px;box-shadow:0 12px 32px rgba(0,88,116,.12);overflow:hidden;background:#F7FAF7;border:1px solid #DCE7DE;display:flex;flex-direction:column;">
+          <div style="height:56px;background:#fff;border-bottom:1px solid #DCE7DE;display:flex;align-items:center;padding:0 16px;gap:10px;flex-shrink:0;">
+            <img src="assets/logo-ab.png" alt="Agri Bridge" style="width:28px;height:28px;object-fit:contain;">
+            <div style="font-weight:900;font-size:14px;color:#005874;">名刺管理</div>
+            <div style="flex:1;"></div>
+            <div style="width:28px;height:28px;border-radius:50%;background:#EAF3EC;color:#2E7D32;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;">田</div>
+          </div>
+          <div style="padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+            <div style="height:44px;background:#fff;border:1.5px solid #C7D6CB;border-radius:10px;display:flex;align-items:center;padding:0 14px;gap:10px;">
+              <div style="width:13px;height:13px;border:2px solid #5C6B66;border-radius:50%;position:relative;flex-shrink:0;"><div style="position:absolute;width:6px;height:2px;background:#5C6B66;bottom:-3px;right:-4px;transform:rotate(45deg);"></div></div>
+              <span style="font-size:13px;color:#8A968F;">氏名・会社名・メモで検索</span>
+            </div>
+            <div style="display:flex;gap:6px;overflow:hidden;">
+              <span style="height:30px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:#2E7D32;color:#fff;font-size:12px;flex-shrink:0;">すべて</span>
+              <span style="height:30px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:#fff;border:1px solid #C7D6CB;color:#42524D;font-size:12px;flex-shrink:0;">展示会</span>
+              <span style="height:30px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:#fff;border:1px solid #C7D6CB;color:#42524D;font-size:12px;flex-shrink:0;">仕入先</span>
+              <span style="height:30px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:#fff;border:1px solid #C7D6CB;color:#42524D;font-size:12px;flex-shrink:0;">顧客</span>
+            </div>
+            <div style="font-size:12px;color:#5C6B66;">全 128 件 · 登録日（新しい順）</div>
+          </div>
+          <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;overflow:hidden;flex:1;">
+            <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:baseline;gap:8px;"><span style="font-size:16px;font-weight:700;">青木 誠一</span><span style="font-size:11px;color:#8A968F;">あおき せいいち</span></div>
+              <div style="font-size:13px;color:#42524D;">株式会社グリーンフィールズ · 営業本部 部長</div>
+              <div style="display:flex;gap:6px;align-items:center;"><span style="font-size:11px;padding:2px 9px;border-radius:999px;background:#EAF3EC;color:#2E7D32;">顧客</span><span style="flex:1;"></span><span style="font-size:11px;color:#8A968F;font-variant-numeric:tabular-nums;">2026/07/08</span></div>
+            </div>
+            <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:baseline;gap:8px;"><span style="font-size:16px;font-weight:700;">石田 みのり</span><span style="font-size:11px;color:#8A968F;">いしだ みのり</span></div>
+              <div style="font-size:13px;color:#42524D;">みどり農機販売株式会社 · 東北支店 主任</div>
+              <div style="display:flex;gap:6px;align-items:center;"><span style="font-size:11px;padding:2px 9px;border-radius:999px;background:#EAF3EC;color:#2E7D32;">仕入先</span><span style="flex:1;"></span><span style="font-size:11px;color:#8A968F;font-variant-numeric:tabular-nums;">2026/07/05</span></div>
+            </div>
+            <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:baseline;gap:8px;"><span style="font-size:16px;font-weight:700;">大久保 隆</span><span style="font-size:11px;color:#8A968F;">おおくぼ たかし</span></div>
+              <div style="font-size:13px;color:#42524D;">農研テクノロジーズ株式会社 · 研究開発部</div>
+              <div style="display:flex;gap:6px;align-items:center;"><span style="font-size:11px;padding:2px 9px;border-radius:999px;background:#EAF3EC;color:#2E7D32;">展示会</span><span style="flex:1;"></span><span style="font-size:11px;color:#8A968F;font-variant-numeric:tabular-nums;">2026/07/02</span></div>
+            </div>
+            <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:baseline;gap:8px;"><span style="font-size:16px;font-weight:700;">木村 花奈</span><span style="font-size:11px;color:#8A968F;">きむら はな</span></div>
+              <div style="font-size:13px;color:#42524D;">JAささかみ · 営農指導課 課長</div>
+              <div style="display:flex;gap:6px;align-items:center;"><span style="font-size:11px;padding:2px 9px;border-radius:999px;background:#EAF3EC;color:#2E7D32;">顧客</span><span style="flex:1;"></span><span style="font-size:11px;color:#8A968F;font-variant-numeric:tabular-nums;">2026/06/28</span></div>
+            </div>
+          </div>
+          <!-- FAB -->
+          <div style="position:relative;height:0;flex-shrink:0;">
+            <button style="position:absolute;right:16px;bottom:20px;height:52px;padding:0 22px;border:none;border-radius:999px;background:#2E7D32;color:#fff;font-size:15px;font-weight:700;font-family:'Noto Sans JP',sans-serif;box-shadow:0 8px 20px rgba(46,125,50,.4);display:flex;align-items:center;gap:8px;"><span style="font-size:18px;line-height:1;">＋</span>名刺を登録</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- states column -->
+      <div style="display:flex;flex-direction:column;gap:28px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">loading — スケルトン（体感1秒対策）</div>
+          <div style="width:720px;background:#fff;border:1px solid #DCE7DE;border-radius:12px;overflow:hidden;">
+            <div style="height:38px;background:#EAF3EC;"></div>
+            <div style="padding:0 20px;height:56px;display:flex;align-items:center;gap:24px;border-top:1px solid #EDF3EE;"><div style="width:140px;height:14px;border-radius:7px;background:#EDF3EE;"></div><div style="width:180px;height:12px;border-radius:6px;background:#F2F7F3;"></div><div style="width:120px;height:12px;border-radius:6px;background:#F2F7F3;"></div></div>
+            <div style="padding:0 20px;height:56px;display:flex;align-items:center;gap:24px;border-top:1px solid #EDF3EE;"><div style="width:120px;height:14px;border-radius:7px;background:#EDF3EE;"></div><div style="width:210px;height:12px;border-radius:6px;background:#F2F7F3;"></div><div style="width:90px;height:12px;border-radius:6px;background:#F2F7F3;"></div></div>
+            <div style="padding:0 20px;height:56px;display:flex;align-items:center;gap:24px;border-top:1px solid #EDF3EE;"><div style="width:160px;height:14px;border-radius:7px;background:#EDF3EE;"></div><div style="width:150px;height:12px;border-radius:6px;background:#F2F7F3;"></div><div style="width:110px;height:12px;border-radius:6px;background:#F2F7F3;"></div></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">empty — 初回0件（空の表を見せない）</div>
+          <div style="width:720px;background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:48px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;">
+            <img src="assets/logo-ab.png" alt="Agri Bridge" style="width:52px;height:52px;object-fit:contain;">
+            <div style="font-size:18px;font-weight:900;color:#005874;">まだ名刺がありません</div>
+            <div style="font-size:13px;color:#5C6B66;line-height:1.8;">最初の名刺を登録しましょう。写真を撮るだけで<br>氏名や会社名を自動で読み取ります。</div>
+            <button style="height:46px;padding:0 26px;border:none;border-radius:10px;background:#F57C00;color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;box-shadow:0 6px 16px rgba(245,124,0,.3);">最初の名刺を登録する</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">empty — 検索・絞り込み0件（行き止まりにしない）</div>
+          <div style="width:720px;background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:36px 40px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+            <div style="font-size:15px;font-weight:700;color:#1A2A2A;">「やまだ」に一致する名刺はありません</div>
+            <div style="font-size:13px;color:#5C6B66;">ふりがな・会社名でも検索できます。絞り込み中のタグ：<span style="font-size:11px;padding:2px 9px;border-radius:999px;background:#EAF3EC;color:#2E7D32;">展示会</span></div>
+            <div style="display:flex;gap:10px;">
+              <button style="height:38px;padding:0 18px;border:1px solid #2E7D32;border-radius:8px;background:#fff;color:#2E7D32;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">絞り込みを解除</button>
+              <button style="height:38px;padding:0 18px;border:none;border-radius:8px;background:#2E7D32;color:#fff;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">この名前で新規登録</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 1c DETAIL ============ -->
+  <div id="1c" style="display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;align-items:baseline;gap:16px;">
+      <a href="#1c" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;background:#005874;color:#fff;padding:4px 10px;border-radius:6px;">1c</a>
+      <div style="font-size:24px;font-weight:900;color:#005874;">名刺詳細（S4 / F6・F2b）</div>
+      <div style="font-size:13px;color:#5C6B66;">原本画像＋全項目。削除は赤系で分離し確認を挟む。</div>
+    </div>
+    <div style="display:flex;gap:48px;flex-wrap:wrap;align-items:flex-start;">
+      <!-- PC detail -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">PC · 1440</div>
+        <div style="width:1440px;border-radius:14px;box-shadow:0 12px 32px rgba(0,88,116,.10);overflow:hidden;background:#F7FAF7;border:1px solid #DCE7DE;">
+          <div style="height:60px;background:#fff;border-bottom:1px solid #DCE7DE;display:flex;align-items:center;padding:0 28px;gap:16px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img src="assets/logo-ab.png" alt="Agri Bridge" style="width:30px;height:30px;object-fit:contain;">
+              <div style="font-weight:900;font-size:15px;color:#005874;">アグリブリッジ 名刺管理</div>
+            </div>
+            <div style="flex:1;"></div>
+            <button style="height:40px;padding:0 22px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;display:flex;align-items:center;gap:8px;"><span style="font-size:17px;line-height:1;">＋</span>名刺を登録</button>
+            <div style="display:flex;align-items:center;gap:8px;padding-left:16px;border-left:1px solid #DCE7DE;">
+              <div style="width:30px;height:30px;border-radius:50%;background:#EAF3EC;color:#2E7D32;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">田</div>
+              <div style="font-size:13px;color:#42524D;">田中</div>
+            </div>
+          </div>
+          <div style="padding:24px 28px 32px;display:flex;flex-direction:column;gap:18px;">
+            <a href="#1b" style="font-size:13px;color:#005874;display:inline-flex;align-items:center;gap:6px;">← 一覧に戻る</a>
+            <div style="display:flex;align-items:flex-end;gap:18px;">
+              <div>
+                <div style="font-size:12px;color:#8A968F;margin-bottom:2px;">あおき せいいち</div>
+                <div style="font-size:32px;font-weight:900;color:#1A2A2A;letter-spacing:-.01em;">青木 誠一</div>
+                <div style="font-size:15px;color:#42524D;margin-top:4px;">株式会社グリーンフィールズ　営業本部 部長</div>
+              </div>
+              <div style="display:flex;gap:6px;padding-bottom:6px;"><span style="font-size:12px;padding:3px 12px;border-radius:999px;background:#EAF3EC;color:#2E7D32;font-weight:500;">顧客</span><span style="font-size:12px;padding:3px 12px;border-radius:999px;background:#EAF3EC;color:#2E7D32;font-weight:500;">米卸</span></div>
+              <div style="flex:1;"></div>
+              <div style="display:flex;gap:10px;padding-bottom:4px;">
+                <button style="height:42px;padding:0 24px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;" style-hover="background:#256628;">編集する</button>
+                <button style="height:42px;padding:0 20px;border:1px solid #E0B4B1;border-radius:10px;background:#fff;color:#C62828;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;" style-hover="background:#FDF1F0;">削除</button>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:620px 1fr;gap:24px;align-items:start;">
+              <!-- original image -->
+              <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;">
+                <div style="font-size:12px;font-weight:700;color:#005874;">名刺画像（原本）</div>
+                <div style="width:100%;aspect-ratio:91/55;border-radius:8px;background:repeating-linear-gradient(45deg,#F2F7F3,#F2F7F3 8px,#E9F1EA 8px,#E9F1EA 16px);border:1px solid #DCE7DE;display:flex;align-items:center;justify-content:center;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">card photo — 91×55 原寸比</span>
+                </div>
+                <div style="font-size:11px;color:#8A968F;">タップで拡大 · 署名付きURLで表示（有効期限1時間）</div>
+              </div>
+              <!-- fields -->
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;overflow:hidden;">
+                  <div style="display:grid;grid-template-columns:120px 1fr;padding:14px 20px;border-bottom:1px solid #EDF3EE;"><div style="font-size:12px;font-weight:700;color:#005874;">メール</div><div style="font-size:14px;"><a href="#1c">s.aoki@greenfields.co.jp</a></div></div>
+                  <div style="display:grid;grid-template-columns:120px 1fr;padding:14px 20px;border-bottom:1px solid #EDF3EE;"><div style="font-size:12px;font-weight:700;color:#005874;">電話</div><div style="font-size:14px;font-variant-numeric:tabular-nums;">03-6824-XXXX / 090-1234-XXXX</div></div>
+                  <div style="display:grid;grid-template-columns:120px 1fr;padding:14px 20px;border-bottom:1px solid #EDF3EE;"><div style="font-size:12px;font-weight:700;color:#005874;">住所</div><div style="font-size:14px;line-height:1.7;">〒104-0045 東京都中央区築地4-1-1 グリーンフィールズビル 8F</div></div>
+                  <div style="display:grid;grid-template-columns:120px 1fr;padding:14px 20px;border-bottom:1px solid #EDF3EE;"><div style="font-size:12px;font-weight:700;color:#005874;">受領日</div><div style="font-size:14px;font-variant-numeric:tabular-nums;">2026/07/07（アグリフードEXPO 東京）</div></div>
+                  <div style="display:grid;grid-template-columns:120px 1fr;padding:14px 20px;"><div style="font-size:12px;font-weight:700;color:#005874;">メモ</div><div style="font-size:14px;line-height:1.8;color:#42524D;">新潟産コシヒカリの取扱拡大に関心。9月の収穫期に合わせて再訪の約束。決裁は本部長承認が必要とのこと。</div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:#8A968F;">
+                  <span>登録：田中（2026/07/08 09:41）</span><span>·</span><span>最終更新：石井（2026/07/08 17:20）</span>
+                </div>
+                <div style="background:#EAF3EC;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:12px;font-weight:700;color:#005874;">この会社の他の名刺（2件）</div>
+                  <div style="display:flex;gap:10px;">
+                    <a href="#1c" style="flex:1;background:#fff;border:1px solid #DCE7DE;border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;"><span style="font-size:13px;font-weight:700;color:#1A2A2A;">松井 良子</span><span style="font-size:11px;color:#8A968F;">仕入部 主任</span></a>
+                    <a href="#1c" style="flex:1;background:#fff;border:1px solid #DCE7DE;border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;"><span style="font-size:13px;font-weight:700;color:#1A2A2A;">原田 光</span><span style="font-size:11px;color:#8A968F;">物流管理部</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SP detail + delete dialog -->
+      <div style="display:flex;gap:32px;align-items:flex-start;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">SP · 390</div>
+          <div style="width:390px;border-radius:24px;box-shadow:0 12px 32px rgba(0,88,116,.12);overflow:hidden;background:#F7FAF7;border:1px solid #DCE7DE;display:flex;flex-direction:column;">
+            <div style="height:56px;background:#fff;border-bottom:1px solid #DCE7DE;display:flex;align-items:center;padding:0 16px;gap:10px;">
+              <a href="#1b" style="font-size:14px;color:#005874;">←</a>
+              <div style="font-weight:700;font-size:14px;color:#1A2A2A;">名刺詳細</div>
+              <div style="flex:1;"></div>
+              <button style="height:32px;padding:0 14px;border:none;border-radius:8px;background:#2E7D32;color:#fff;font-size:12px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">編集</button>
+            </div>
+            <div style="padding:18px 16px 24px;display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <div style="font-size:11px;color:#8A968F;">あおき せいいち</div>
+                <div style="font-size:24px;font-weight:900;">青木 誠一</div>
+                <div style="font-size:13px;color:#42524D;margin-top:2px;">株式会社グリーンフィールズ<br>営業本部 部長</div>
+                <div style="display:flex;gap:6px;margin-top:8px;"><span style="font-size:11px;padding:2px 10px;border-radius:999px;background:#EAF3EC;color:#2E7D32;">顧客</span><span style="font-size:11px;padding:2px 10px;border-radius:999px;background:#EAF3EC;color:#2E7D32;">米卸</span></div>
+              </div>
+              <div style="width:100%;aspect-ratio:91/55;border-radius:10px;background:repeating-linear-gradient(45deg,#F2F7F3,#F2F7F3 8px,#E9F1EA 8px,#E9F1EA 16px);border:1px solid #DCE7DE;display:flex;align-items:center;justify-content:center;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5C6B66;">card photo</span>
+              </div>
+              <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;overflow:hidden;">
+                <div style="padding:12px 16px;border-bottom:1px solid #EDF3EE;"><div style="font-size:11px;font-weight:700;color:#005874;margin-bottom:2px;">メール</div><div style="font-size:14px;"><a href="#1c">s.aoki@greenfields.co.jp</a></div></div>
+                <div style="padding:12px 16px;border-bottom:1px solid #EDF3EE;"><div style="font-size:11px;font-weight:700;color:#005874;margin-bottom:2px;">電話</div><div style="font-size:14px;font-variant-numeric:tabular-nums;"><a href="#1c">090-1234-XXXX</a></div></div>
+                <div style="padding:12px 16px;border-bottom:1px solid #EDF3EE;"><div style="font-size:11px;font-weight:700;color:#005874;margin-bottom:2px;">受領日</div><div style="font-size:14px;">2026/07/07</div></div>
+                <div style="padding:12px 16px;"><div style="font-size:11px;font-weight:700;color:#005874;margin-bottom:2px;">メモ</div><div style="font-size:13px;line-height:1.8;color:#42524D;">新潟産コシヒカリの取扱拡大に関心。9月に再訪。</div></div>
+              </div>
+              <div style="font-size:11px;color:#8A968F;">登録：田中（2026/07/08）· 更新：石井</div>
+              <button style="height:44px;border:1px solid #E0B4B1;border-radius:10px;background:#fff;color:#C62828;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">この名刺を削除…</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:28px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">削除確認 — 何が消えるか明示</div>
+            <div style="width:420px;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,40,50,.25);padding:26px 26px 22px;display:flex;flex-direction:column;gap:14px;">
+              <div style="font-size:17px;font-weight:900;color:#1A2A2A;">この名刺を削除しますか？</div>
+              <div style="font-size:13px;line-height:1.8;color:#42524D;">「青木 誠一（株式会社グリーンフィールズ）」の名刺情報と原本画像が削除され、全メンバーから見えなくなります。</div>
+              <div style="display:flex;gap:10px;justify-content:flex-end;">
+                <button style="height:42px;padding:0 20px;border:1px solid #C7D6CB;border-radius:10px;background:#fff;color:#42524D;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">キャンセル</button>
+                <button style="height:42px;padding:0 20px;border:none;border-radius:10px;background:#C62828;color:#fff;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">削除する</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">success — 削除後トースト（取り消し猶予）</div>
+            <div style="width:420px;background:#1A2A2A;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.3);">
+              <div style="width:20px;height:20px;border-radius:50%;background:#2E7D32;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</div>
+              <div style="font-size:13px;color:#fff;flex:1;">削除しました</div>
+              <button style="height:32px;padding:0 14px;border:1px solid rgba(255,255,255,.3);border-radius:8px;background:transparent;color:#fff;font-size:12px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">元に戻す</button>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(255,255,255,.5);">8s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 1d OCR SIGNATURE ============ -->
+  <div id="1d" style="display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;align-items:baseline;gap:16px;">
+      <a href="#1d" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;background:#F57C00;color:#fff;padding:4px 10px;border-radius:6px;">1d</a>
+      <div style="font-size:24px;font-weight:900;color:#005874;">名刺登録 — 写真から読み取り（S3 / F2・F2b）★ Signature</div>
+      <div style="font-size:13px;color:#5C6B66;">原本と抽出値を目線移動だけで突き合わせ。要確認は色に依存せずマークで前面化。</div>
+    </div>
+
+    <!-- PC OCR confirm -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">PC · 1440 — Step 2/2 確認・修正（要確認 2件が残っている状態）</div>
+      <div style="width:1440px;border-radius:14px;box-shadow:0 12px 32px rgba(0,88,116,.10);overflow:hidden;background:#F7FAF7;border:1px solid #DCE7DE;">
+        <div style="height:60px;background:#fff;border-bottom:1px solid #DCE7DE;display:flex;align-items:center;padding:0 28px;gap:16px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="assets/logo-ab.png" alt="Agri Bridge" style="width:30px;height:30px;object-fit:contain;">
+            <div style="font-weight:900;font-size:15px;color:#005874;">アグリブリッジ 名刺管理</div>
+          </div>
+          <div style="flex:1;"></div>
+          <a href="#1b" style="font-size:13px;color:#5C6B66;">保存せずに一覧へ戻る</a>
+        </div>
+        <div style="padding:24px 28px 32px;display:flex;flex-direction:column;gap:18px;">
+          <div style="display:flex;align-items:baseline;gap:16px;">
+            <div style="font-size:24px;font-weight:900;color:#005874;">名刺を登録</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#5C6B66;">
+              <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:20px;height:20px;border-radius:50%;background:#2E7D32;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;">✓</span>写真</span>
+              <span style="width:24px;height:1px;background:#C7D6CB;"></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#005874;"><span style="width:20px;height:20px;border-radius:50%;background:#005874;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;">2</span>読み取り結果の確認</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:600px 1fr;gap:24px;align-items:start;">
+            <!-- left: original, sticky -->
+            <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="font-size:12px;font-weight:700;color:#005874;">原本と見比べて確認してください</div>
+                <div style="flex:1;"></div>
+                <button style="height:30px;padding:0 12px;border:1px solid #C7D6CB;border-radius:8px;background:#fff;font-size:12px;color:#42524D;font-family:'Noto Sans JP',sans-serif;">写真を撮り直す</button>
+              </div>
+              <div style="width:100%;aspect-ratio:91/55;border-radius:8px;background:repeating-linear-gradient(45deg,#F2F7F3,#F2F7F3 8px,#E9F1EA 8px,#E9F1EA 16px);border:1px solid #DCE7DE;display:flex;align-items:center;justify-content:center;position:relative;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">uploaded card photo — スクロールに追従（sticky）</span>
+                <div style="position:absolute;right:12px;bottom:12px;display:flex;gap:6px;">
+                  <span style="width:30px;height:30px;border-radius:8px;background:rgba(26,42,42,.75);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;">＋</span>
+                  <span style="width:30px;height:30px;border-radius:8px;background:rgba(26,42,42,.75);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;">−</span>
+                </div>
+              </div>
+              <div style="background:#EAF3EC;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;">
+                <span style="width:22px;height:22px;border-radius:50%;background:#005874;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">✓</span>
+                <div style="font-size:12px;line-height:1.7;color:#1A2A2A;">写真から読み取りました。<b>下線のある「要確認」項目</b>から順にご確認ください。Tabキーで要確認項目だけを順に移動できます。</div>
+              </div>
+            </div>
+            <!-- right: fields -->
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="font-size:13px;font-weight:700;color:#1A2A2A;">読み取り結果 8項目</div>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#8A5300;background:#FEF3E6;border:1px solid #F3D9B8;border-radius:999px;padding:3px 12px;"><span style="width:15px;height:15px;border-radius:50%;background:#F57C00;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;">!</span>要確認 2件</span>
+                <div style="flex:1;"></div>
+                <div style="font-size:12px;color:#5C6B66;font-variant-numeric:tabular-nums;">確認済み 6/8</div>
+              </div>
+              <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:6px 20px;display:flex;flex-direction:column;">
+                <!-- confirmed field -->
+                <div style="display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #EDF3EE;">
+                  <label style="font-size:12px;font-weight:700;color:#005874;">氏名</label>
+                  <input value="青木 誠一" style="height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;font-weight:700;outline:none;font-family:'Noto Sans JP',sans-serif;">
+                  <span style="width:20px;height:20px;border-radius:50%;background:#EAF3EC;color:#2E7D32;display:inline-flex;align-items:center;justify-content:center;font-size:11px;" title="確認済み">✓</span>
+                </div>
+                <!-- needs review: kana -->
+                <div style="display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #EDF3EE;background:linear-gradient(90deg,transparent,transparent);">
+                  <label style="font-size:12px;font-weight:700;color:#005874;display:flex;flex-direction:column;gap:2px;">ふりがな<span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#8A5300;font-weight:700;"><span style="width:12px;height:12px;border-radius:50%;background:#F57C00;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;">!</span>要確認</span></label>
+                  <div style="display:flex;flex-direction:column;gap:4px;">
+                    <input value="あおき せいいち" style="height:40px;border:2px dashed #F57C00;border-radius:8px;padding:0 12px;font-size:14px;outline:none;background:#FFFBF5;font-family:'Noto Sans JP',sans-serif;" style-focus="border-style:solid;box-shadow:0 0 0 3px rgba(245,124,0,.18);">
+                    <div style="font-size:11px;color:#8A5300;">名刺に記載がないため推定です。読みが正しいか確認してください。</div>
+                  </div>
+                  <span></span>
+                </div>
+                <!-- confirmed -->
+                <div style="display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #EDF3EE;">
+                  <label style="font-size:12px;font-weight:700;color:#005874;">会社名</label>
+                  <input value="株式会社グリーンフィールズ" style="height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;outline:none;font-family:'Noto Sans JP',sans-serif;">
+                  <span style="width:20px;height:20px;border-radius:50%;background:#EAF3EC;color:#2E7D32;display:inline-flex;align-items:center;justify-content:center;font-size:11px;">✓</span>
+                </div>
+                <div style="display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #EDF3EE;">
+                  <label style="font-size:12px;font-weight:700;color:#005874;">部署</label>
+                  <input value="営業本部" style="height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;outline:none;font-family:'Noto Sans JP',sans-serif;">
+                  <span style="width:20px;height:20px;border-radius:50%;background:#EAF3EC;color:#2E7D32;display:inline-flex;align-items:center;justify-content:center;font-size:11px;">✓</span>
+                </div>
+                <div style="display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #EDF3EE;">
+                  <label style="font-size:12px;font-weight:700;color:#005874;">役職</label>
+                  <input value="部長" style="height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;outline:none;font-family:'Noto Sans JP',sans-serif;">
+                  <span style="width:20px;height:20px;border-radius:50%;background:#EAF3EC;color:#2E7D32;display:inline-flex;align-items:center;justify-content:center;font-size:11px;">✓</span>
+                </div>
+                <div style="display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #EDF3EE;">
+                  <label style="font-size:12px;font-weight:700;color:#005874;">メール</label>
+                  <input value="s.aoki@greenfields.co.jp" style="height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;outline:none;font-family:'Noto Sans JP',sans-serif;">
+                  <span style="width:20px;height:20px;border-radius:50%;background:#EAF3EC;color:#2E7D32;display:inline-flex;align-items:center;justify-content:center;font-size:11px;">✓</span>
+                </div>
+                <!-- needs review: phone empty -->
+                <div style="display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #EDF3EE;">
+                  <label style="font-size:12px;font-weight:700;color:#005874;display:flex;flex-direction:column;gap:2px;">電話<span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#8A5300;font-weight:700;"><span style="width:12px;height:12px;border-radius:50%;background:#F57C00;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;">!</span>要確認</span></label>
+                  <div style="display:flex;flex-direction:column;gap:4px;">
+                    <input value="" placeholder="読み取れませんでした — 原本を見て入力" style="height:40px;border:2px dashed #F57C00;border-radius:8px;padding:0 12px;font-size:14px;outline:none;background:#FFFBF5;font-family:'Noto Sans JP',sans-serif;">
+                    <div style="font-size:11px;color:#8A5300;">空欄のまま保存もできます。</div>
+                  </div>
+                  <span></span>
+                </div>
+                <div style="display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:12px;padding:11px 0;">
+                  <label style="font-size:12px;font-weight:700;color:#005874;">住所</label>
+                  <input value="〒104-0045 東京都中央区築地4-1-1 8F" style="height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;outline:none;font-family:'Noto Sans JP',sans-serif;">
+                  <span style="width:20px;height:20px;border-radius:50%;background:#EAF3EC;color:#2E7D32;display:inline-flex;align-items:center;justify-content:center;font-size:11px;">✓</span>
+                </div>
+              </div>
+              <!-- manual section -->
+              <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:12px;">
+                <div style="font-size:12px;font-weight:700;color:#005874;">手動で追加する情報</div>
+                <div style="display:grid;grid-template-columns:200px 1fr;gap:12px;">
+                  <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:11px;font-weight:700;color:#42524D;">受領日</label><input value="2026/07/09" style="height:38px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:13px;outline:none;font-variant-numeric:tabular-nums;font-family:'Noto Sans JP',sans-serif;"></div>
+                  <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:11px;font-weight:700;color:#42524D;">タグ</label><div style="min-height:38px;border:1.5px solid #C7D6CB;border-radius:8px;padding:5px 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:#EAF3EC;color:#2E7D32;display:inline-flex;align-items:center;gap:5px;">展示会<span style="color:#8A968F;">×</span></span><span style="font-size:12px;color:#8A968F;">＋ 展示会・仕入先・顧客 から選択、または新規作成</span></div></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:11px;font-weight:700;color:#42524D;">メモ</label><div style="height:64px;border:1.5px solid #C7D6CB;border-radius:8px;padding:9px 12px;font-size:13px;color:#8A968F;">商談内容・次のアクションなど</div></div>
+              </div>
+              <!-- save bar -->
+              <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:14px 20px;">
+                <div style="font-size:12px;color:#8A5300;display:flex;align-items:center;gap:6px;"><span style="width:15px;height:15px;border-radius:50%;background:#F57C00;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;">!</span>要確認が2件残っています（そのまま保存も可能です）</div>
+                <div style="flex:1;"></div>
+                <button style="height:44px;padding:0 20px;border:1px solid #C7D6CB;border-radius:10px;background:#fff;color:#42524D;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">キャンセル</button>
+                <button style="height:44px;padding:0 28px;border:none;border-radius:10px;background:#F5D8B8;color:#8A5300;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;">登録する</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5C6B66;flex-shrink:0;">確認完了後 →</div>
+                <div style="flex:1;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:14px 20px;">
+                  <div style="font-size:12px;color:#2E7D32;display:flex;align-items:center;gap:6px;"><span style="width:15px;height:15px;border-radius:50%;background:#2E7D32;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;">✓</span>8項目すべて確認済み</div>
+                  <div style="flex:1;"></div>
+                  <button style="height:44px;padding:0 28px;border:none;border-radius:10px;background:#F57C00;color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;box-shadow:0 6px 16px rgba(245,124,0,.35);">登録する</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OCR sub-states + SP -->
+    <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;">
+      <!-- upload step PC (compact) -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">Step 1/2 — アップロード（PC・要部）</div>
+        <div style="width:640px;background:#F7FAF7;border:1px solid #DCE7DE;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:20px;font-weight:900;color:#005874;">名刺を登録</div>
+          <div style="border:2px dashed #9DBBA3;border-radius:12px;background:#fff;padding:44px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+            <div style="width:52px;height:52px;border-radius:50%;background:#2E7D32;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;">↑</div>
+            <div style="font-size:15px;font-weight:700;">名刺の写真をここにドロップ</div>
+            <div style="font-size:12px;color:#5C6B66;">または <a href="#1d" style="font-weight:700;">ファイルを選択</a>（JPG / PNG / HEIC · 10MBまで）</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="flex:1;height:1px;background:#DCE7DE;"></div><div style="font-size:11px;color:#8A968F;">写真がない場合</div><div style="flex:1;height:1px;background:#DCE7DE;"></div>
+          </div>
+          <button style="height:44px;border:1px solid #2E7D32;border-radius:10px;background:#fff;color:#2E7D32;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">写真なしで手入力する（氏名・会社名だけでOK）</button>
+        </div>
+      </div>
+
+      <!-- loading state -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">loading — 読み取り中（数秒の待ち体験）</div>
+        <div style="width:640px;background:#F7FAF7;border:1px solid #DCE7DE;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start;">
+            <div style="aspect-ratio:91/55;border-radius:8px;background:repeating-linear-gradient(45deg,#F2F7F3,#F2F7F3 8px,#E9F1EA 8px,#E9F1EA 16px);border:1px solid #DCE7DE;"></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:22px;height:22px;border:3px solid #EAF3EC;border-top-color:#2E7D32;border-radius:50%;"></div>
+                <div style="font-size:15px;font-weight:700;color:#005874;">写真から読み取っています…</div>
+              </div>
+              <div style="font-size:12px;color:#5C6B66;line-height:1.7;">数秒かかります。読み取り後、原本と見比べながら内容を確認できます。</div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+                <div style="height:12px;width:70%;border-radius:6px;background:#EDF3EE;"></div>
+                <div style="height:12px;width:55%;border-radius:6px;background:#F2F7F3;"></div>
+                <div style="height:12px;width:62%;border-radius:6px;background:#F2F7F3;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;margin-top:12px;">error — 読み取り失敗（行き止まりにしない）</div>
+        <div style="width:640px;background:#fff;border:1px solid #DCE7DE;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div style="width:20px;height:20px;border-radius:50%;background:#C62828;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">!</div>
+            <div style="font-size:14px;line-height:1.8;color:#1A2A2A;"><b>写真から読み取れませんでした。</b><br><span style="font-size:12px;color:#5C6B66;">写真がぼやけているか、文字が小さい可能性があります。撮り直すか、そのまま手入力で登録できます。</span></div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button style="height:42px;padding:0 18px;border:1px solid #2E7D32;border-radius:10px;background:#fff;color:#2E7D32;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">撮り直す</button>
+            <button style="height:42px;padding:0 18px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">このまま手入力する（写真は保存されます）</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SP OCR confirm -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">SP · 390 — 上下分割・原本は折りたたみ追従</div>
+        <div style="width:390px;height:820px;border-radius:24px;box-shadow:0 12px 32px rgba(0,88,116,.12);overflow:hidden;background:#F7FAF7;border:1px solid #DCE7DE;display:flex;flex-direction:column;">
+          <div style="height:56px;background:#fff;border-bottom:1px solid #DCE7DE;display:flex;align-items:center;padding:0 16px;gap:10px;flex-shrink:0;">
+            <a href="#1b" style="font-size:14px;color:#005874;">←</a>
+            <div style="font-weight:700;font-size:14px;">名刺を登録 <span style="font-size:11px;color:#8A968F;font-weight:400;">2/2 確認</span></div>
+          </div>
+          <!-- pinned original -->
+          <div style="background:#fff;border-bottom:1px solid #DCE7DE;padding:12px 16px;display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
+            <div style="width:100%;aspect-ratio:91/40;border-radius:8px;background:repeating-linear-gradient(45deg,#F2F7F3,#F2F7F3 8px,#E9F1EA 8px,#E9F1EA 16px);border:1px solid #DCE7DE;display:flex;align-items:center;justify-content:center;">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5C6B66;">原本（上部に固定・タップで拡大）</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#8A5300;background:#FEF3E6;border:1px solid #F3D9B8;border-radius:999px;padding:2px 10px;"><span style="width:13px;height:13px;border-radius:50%;background:#F57C00;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;">!</span>要確認 2件</span>
+              <div style="flex:1;"></div>
+              <span style="font-size:11px;color:#5C6B66;font-variant-numeric:tabular-nums;">確認済み 6/8</span>
+            </div>
+          </div>
+          <!-- fields scroll -->
+          <div style="flex:1;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+            <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;">
+              <label style="font-size:11px;font-weight:700;color:#005874;">氏名 <span style="color:#2E7D32;">✓</span></label>
+              <input value="青木 誠一" style="height:44px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:15px;font-weight:700;outline:none;font-family:'Noto Sans JP',sans-serif;">
+            </div>
+            <div style="background:#FFFBF5;border:1px solid #F3D9B8;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+              <label style="font-size:11px;font-weight:700;color:#8A5300;display:flex;align-items:center;gap:5px;"><span style="width:13px;height:13px;border-radius:50%;background:#F57C00;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;">!</span>ふりがな — 要確認</label>
+              <input value="あおき せいいち" style="height:44px;border:2px dashed #F57C00;border-radius:8px;padding:0 12px;font-size:15px;outline:none;background:#fff;font-family:'Noto Sans JP',sans-serif;">
+              <div style="font-size:11px;color:#8A5300;">名刺に記載がないため推定です。</div>
+            </div>
+            <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;">
+              <label style="font-size:11px;font-weight:700;color:#005874;">会社名 <span style="color:#2E7D32;">✓</span></label>
+              <input value="株式会社グリーンフィールズ" style="height:44px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:15px;outline:none;font-family:'Noto Sans JP',sans-serif;">
+            </div>
+            <div style="background:#FFFBF5;border:1px solid #F3D9B8;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+              <label style="font-size:11px;font-weight:700;color:#8A5300;display:flex;align-items:center;gap:5px;"><span style="width:13px;height:13px;border-radius:50%;background:#F57C00;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;">!</span>電話 — 読み取れませんでした</label>
+              <input value="" placeholder="原本を見て入力（空欄のままでも保存可）" style="height:44px;border:2px dashed #F57C00;border-radius:8px;padding:0 12px;font-size:14px;outline:none;background:#fff;font-family:'Noto Sans JP',sans-serif;">
+            </div>
+          </div>
+          <!-- bottom bar -->
+          <div style="background:#fff;border-top:1px solid #DCE7DE;padding:12px 16px;display:flex;gap:10px;flex-shrink:0;">
+            <button style="flex:0 0 auto;height:48px;padding:0 16px;border:1px solid #C7D6CB;border-radius:10px;background:#fff;color:#42524D;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">キャンセル</button>
+            <button style="flex:1;height:48px;border:none;border-radius:10px;background:#F5D8B8;color:#8A5300;font-size:15px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">登録する</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SP camera entry -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">SP — その場撮影の入口（最短導線）</div>
+        <div style="width:390px;border-radius:24px;box-shadow:0 12px 32px rgba(0,88,116,.12);overflow:hidden;background:#F7FAF7;border:1px solid #DCE7DE;display:flex;flex-direction:column;">
+          <div style="height:56px;background:#fff;border-bottom:1px solid #DCE7DE;display:flex;align-items:center;padding:0 16px;gap:10px;">
+            <a href="#1b" style="font-size:14px;color:#005874;">←</a>
+            <div style="font-weight:700;font-size:14px;">名刺を登録 <span style="font-size:11px;color:#8A968F;font-weight:400;">1/2 写真</span></div>
+          </div>
+          <div style="padding:20px 16px 24px;display:flex;flex-direction:column;gap:12px;">
+            <button style="height:88px;border:none;border-radius:14px;background:#2E7D32;color:#fff;font-family:'Noto Sans JP',sans-serif;display:flex;align-items:center;justify-content:center;gap:14px;box-shadow:0 8px 20px rgba(46,125,50,.3);">
+              <span style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:inline-flex;align-items:center;justify-content:center;font-size:20px;">📷</span>
+              <span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;"><span style="font-size:16px;font-weight:900;">カメラで撮影する</span><span style="font-size:11px;opacity:.85;">その場で撮ってそのまま登録</span></span>
+            </button>
+            <button style="height:56px;border:1.5px solid #C7D6CB;border-radius:14px;background:#fff;color:#42524D;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">写真ライブラリから選ぶ</button>
+            <button style="height:48px;border:none;border-radius:14px;background:transparent;color:#2E7D32;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">写真なしで手入力する</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 1e EDIT ============ -->
+  <div id="1e" style="display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;align-items:baseline;gap:16px;">
+      <a href="#1e" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;background:#005874;color:#fff;padding:4px 10px;border-radius:6px;">1e</a>
+      <div style="font-size:24px;font-weight:900;color:#005874;">名刺編集（S5 / F7）＋ フィードバック</div>
+      <div style="font-size:13px;color:#5C6B66;">登録と同じフォーム語彙。更新者が記録される旨を静かに明示。</div>
+    </div>
+    <div style="display:flex;gap:48px;flex-wrap:wrap;align-items:flex-start;">
+      <!-- PC edit -->
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">PC · 960（中央寄せフォーム・要部）</div>
+        <div style="width:960px;background:#F7FAF7;border:1px solid #DCE7DE;border-radius:14px;box-shadow:0 12px 32px rgba(0,88,116,.10);padding:28px 32px 32px;display:flex;flex-direction:column;gap:18px;">
+          <a href="#1c" style="font-size:13px;color:#005874;">← 詳細に戻る</a>
+          <div style="display:flex;align-items:baseline;gap:14px;">
+            <div style="font-size:24px;font-weight:900;color:#005874;">名刺を編集</div>
+            <div style="font-size:12px;color:#8A968F;">青木 誠一 · 株式会社グリーンフィールズ</div>
+          </div>
+          <div style="background:#EAF3EC;border-radius:10px;padding:10px 16px;font-size:12px;color:#42524D;">この名刺は全メンバーが閲覧・編集できます。変更はあなた（田中）が更新者として記録されます。</div>
+          <div style="background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:8px 24px;display:flex;flex-direction:column;">
+            <div style="display:grid;grid-template-columns:110px 1fr 110px 1fr;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #EDF3EE;">
+              <label style="font-size:12px;font-weight:700;color:#005874;">氏名 <span style="color:#C62828;">*</span></label>
+              <input value="青木 誠一" style="height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;font-weight:700;outline:none;font-family:'Noto Sans JP',sans-serif;">
+              <label style="font-size:12px;font-weight:700;color:#005874;">ふりがな</label>
+              <input value="あおき せいいち" style="height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;outline:none;font-family:'Noto Sans JP',sans-serif;">
+            </div>
+            <div style="display:grid;grid-template-columns:110px 1fr 110px 1fr;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #EDF3EE;">
+              <label style="font-size:12px;font-weight:700;color:#005874;">会社名 <span style="color:#C62828;">*</span></label>
+              <input value="株式会社グリーンフィールズ" style="height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;outline:none;font-family:'Noto Sans JP',sans-serif;">
+              <label style="font-size:12px;font-weight:700;color:#005874;">部署 / 役職</label>
+              <div style="display:flex;gap:8px;"><input value="営業本部" style="flex:1;height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;outline:none;font-family:'Noto Sans JP',sans-serif;"><input value="部長" style="width:110px;height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;outline:none;font-family:'Noto Sans JP',sans-serif;"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:110px 1fr 110px 1fr;gap:12px;align-items:center;padding:11px 0;">
+              <label style="font-size:12px;font-weight:700;color:#005874;">メール</label>
+              <div style="display:flex;flex-direction:column;gap:4px;"><input value="s.aoki@greenfields" style="height:40px;border:1.5px solid #C62828;border-radius:8px;padding:0 12px;font-size:14px;outline:none;box-shadow:0 0 0 3px rgba(198,40,40,.10);font-family:'Noto Sans JP',sans-serif;"><div style="font-size:11px;color:#C62828;display:flex;align-items:center;gap:4px;"><span style="width:12px;height:12px;border-radius:50%;background:#C62828;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;">!</span>メールアドレスの形式が正しくありません（例：name@example.co.jp）</div></div>
+              <label style="font-size:12px;font-weight:700;color:#005874;">電話</label>
+              <input value="03-6824-XXXX" style="height:40px;border:1.5px solid #C7D6CB;border-radius:8px;padding:0 12px;font-size:14px;outline:none;font-variant-numeric:tabular-nums;font-family:'Noto Sans JP',sans-serif;">
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button style="height:44px;padding:0 20px;border:1px solid #C7D6CB;border-radius:10px;background:#fff;color:#42524D;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">キャンセル</button>
+            <button style="height:44px;padding:0 28px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:14px;font-weight:700;font-family:'Noto Sans JP',sans-serif;" style-hover="background:#256628;">変更を保存</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- feedback pieces -->
+      <div style="display:flex;flex-direction:column;gap:28px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">success トースト — 操作語と一致</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="width:360px;background:#1A2A2A;border-radius:12px;padding:13px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.3);"><div style="width:20px;height:20px;border-radius:50%;background:#2E7D32;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</div><div style="font-size:13px;color:#fff;flex:1;">登録しました</div><a href="#1c" style="font-size:12px;color:#8FD19E;font-weight:700;">詳細を見る</a></div>
+            <div style="width:360px;background:#1A2A2A;border-radius:12px;padding:13px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.3);"><div style="width:20px;height:20px;border-radius:50%;background:#2E7D32;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</div><div style="font-size:13px;color:#fff;flex:1;">変更を保存しました</div></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">error — 保存失敗（入力を失わせない）</div>
+          <div style="width:440px;background:#fff;border:1px solid #E9B8B4;border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 8px 24px rgba(0,88,116,.10);">
+            <div style="width:20px;height:20px;border-radius:50%;background:#C62828;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">!</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:13px;line-height:1.7;color:#1A2A2A;"><b>保存できませんでした。</b>通信状態を確認してください。<br><span style="font-size:12px;color:#5C6B66;">入力した内容はこの画面に残っています。</span></div>
+              <button style="height:36px;width:140px;border:none;border-radius:8px;background:#2E7D32;color:#fff;font-size:12px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">もう一度保存する</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C6B66;">未ログイン / セッション切れ</div>
+          <div style="width:440px;background:#fff;border:1px solid #DCE7DE;border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:15px;font-weight:900;color:#005874;">ログインが必要です</div>
+            <div style="font-size:12px;color:#5C6B66;line-height:1.7;">セッションの有効期限が切れました。もう一度ログインすると元の画面に戻ります。</div>
+            <button style="height:42px;width:180px;border:none;border-radius:10px;background:#2E7D32;color:#fff;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;">ログイン画面へ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+</x-dc>
+</body>
+</html>
