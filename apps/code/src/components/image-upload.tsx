@@ -1,0 +1,102 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { extractCardInfo } from "@/actions/ocr";
+import type { OcrFields } from "@/lib/types";
+import { validateCardImage } from "@/lib/validation";
+
+export type UploadOutcome = {
+  imagePath: string | null;
+  fields: OcrFields | null;
+  ocrError: string | null;
+};
+
+export function ImageUpload({ onDone }: { onDone: (outcome: UploadOutcome) => void }) {
+  const [preview, setPreview] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  const handleFile = (file: File | null) => {
+    setError(null);
+    setPreview((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return file ? URL.createObjectURL(file) : null;
+    });
+  };
+
+  const handleSubmit = (formData: FormData) => {
+    const file = formData.get("image");
+    if (!(file instanceof File) || file.size === 0) {
+      setError("画像を選択してください");
+      return;
+    }
+    const invalid = validateCardImage(file);
+    if (invalid) {
+      setError(invalid);
+      return;
+    }
+    startTransition(async () => {
+      const result = await extractCardInfo(formData);
+      if (result.fields) {
+        onDone({ imagePath: result.imagePath, fields: result.fields, ocrError: null });
+        return;
+      }
+      if (result.imagePath) {
+        // OCR 失敗でも画像は保存済み → 手入力フォームへフォールバック
+        onDone({ imagePath: result.imagePath, fields: null, ocrError: result.error });
+        return;
+      }
+      setError(result.error);
+    });
+  };
+
+  return (
+    <form action={handleSubmit} className="flex flex-col gap-4">
+      {error && (
+        <p className="rounded-lg bg-danger-light px-4 py-3 text-sm text-danger">{error}</p>
+      )}
+
+      <label className="flex min-h-48 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line bg-white p-4 text-center hover:border-accent">
+        {preview ? (
+          // eslint-disable-next-line @next/next/no-img-element -- ローカル Blob URL のプレビュー
+          <img src={preview} alt="名刺のプレビュー" className="max-h-64 rounded-lg" />
+        ) : (
+          <>
+            <span className="text-sm font-bold text-primary">名刺の写真を選択</span>
+            <span className="text-xs text-muted">スマホではカメラで撮影できます</span>
+          </>
+        )}
+        <input
+          type="file"
+          name="image"
+          accept="image/*"
+          capture="environment"
+          className="sr-only"
+          onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
+        />
+      </label>
+
+      <button
+        type="submit"
+        disabled={pending || !preview}
+        className="flex h-12 items-center justify-center gap-2 rounded-lg bg-cta text-sm font-bold text-white hover:opacity-90 disabled:opacity-50"
+      >
+        {pending && (
+          <span
+            aria-hidden
+            className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
+          />
+        )}
+        {pending ? "読み取り中..." : "読み取る"}
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onDone({ imagePath: null, fields: null, ocrError: null })}
+        className="text-center text-sm text-muted underline hover:text-ink"
+      >
+        写真なしで入力
+      </button>
+    </form>
+  );
+}
