@@ -54,6 +54,14 @@ describe("cardSchema", () => {
     expect(cardSchema.safeParse({ ...base, phone: "０３１２３４" }).success).toBe(false);
   });
 
+  it("携帯番号も同じルールで検証し、空は null になる", () => {
+    expect(cardSchema.safeParse({ ...base, phone_mobile: "090-1234-5678" }).success).toBe(true);
+    expect(cardSchema.safeParse({ ...base, phone_mobile: "０９０" }).success).toBe(false);
+    const result = cardSchema.safeParse({ ...base, phone_mobile: "" });
+    expect(result.success).toBe(true);
+    if (result.success) expect(result.data.phone_mobile).toBeNull();
+  });
+
   it("受領日は今日まで（未来は不可）", () => {
     const today = todayInTokyo();
     const [y, m, d] = today.split("-").map(Number);

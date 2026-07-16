@@ -22,16 +22,35 @@ const OCR_TOOL: Anthropic.Tool = {
       department: { type: ["string", "null"], description: "部署" },
       title: { type: ["string", "null"], description: "役職" },
       email: { type: ["string", "null"], description: "メールアドレス" },
-      phone: { type: ["string", "null"], description: "電話番号" },
+      phone: {
+        type: ["string", "null"],
+        description: "会社の電話番号（TEL・代表・直通・FAX 以外の固定電話）",
+      },
+      phone_mobile: {
+        type: ["string", "null"],
+        description:
+          "携帯電話番号（携帯・Mobile 表記のもの。日本では 070/080/090 で始まることが多い）",
+      },
       address: { type: ["string", "null"], description: "住所" },
     },
-    required: ["name", "name_kana", "company", "department", "title", "email", "phone", "address"],
+    required: [
+      "name",
+      "name_kana",
+      "company",
+      "department",
+      "title",
+      "email",
+      "phone",
+      "phone_mobile",
+      "address",
+    ],
   },
 };
 
 const PROMPT =
   "この画像は日本語の名刺です。記載されている項目を読み取って record_card_fields で記録してください。" +
   "ふりがなが印字されていない場合は氏名から推定してひらがなで返してください。" +
+  "電話番号は会社の固定電話（phone）と携帯電話（phone_mobile）を区別してください。FAX 番号は記録しないでください。" +
   "ロゴや装飾文字、キャッチコピーは無視してください。読み取れない項目は null にしてください。";
 
 export function parseOcrToolInput(input: unknown): OcrFields {
@@ -53,6 +72,7 @@ export function parseOcrToolInput(input: unknown): OcrFields {
     title: pick("title"),
     email: pick("email"),
     phone: pick("phone"),
+    phone_mobile: pick("phone_mobile"),
     address: pick("address"),
   };
 }

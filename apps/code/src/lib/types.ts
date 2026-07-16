@@ -23,6 +23,7 @@ export type Card = {
   title: string | null;
   email: string | null;
   phone: string | null;
+  phone_mobile: string | null;
   address: string | null;
   received_at: string | null;
   memo: string | null;
@@ -43,6 +44,7 @@ export type OcrFields = {
   title: string | null;
   email: string | null;
   phone: string | null;
+  phone_mobile: string | null;
   address: string | null;
 };
 

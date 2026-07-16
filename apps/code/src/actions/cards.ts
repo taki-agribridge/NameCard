@@ -20,6 +20,7 @@ function parseCardForm(formData: FormData) {
     title: formData.get("title"),
     email: formData.get("email"),
     phone: formData.get("phone"),
+    phone_mobile: formData.get("phone_mobile"),
     address: formData.get("address"),
     received_at: formData.get("received_at"),
     memo: formData.get("memo"),

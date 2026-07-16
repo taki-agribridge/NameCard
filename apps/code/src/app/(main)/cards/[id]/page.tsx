@@ -99,11 +99,21 @@ export default async function CardDetailPage({
           }
         />
         <Row
-          label="電話番号"
+          label="電話番号（会社）"
           value={
             card.phone && (
               <a href={`tel:${card.phone}`} className="text-primary underline">
                 {card.phone}
+              </a>
+            )
+          }
+        />
+        <Row
+          label="携帯番号"
+          value={
+            card.phone_mobile && (
+              <a href={`tel:${card.phone_mobile}`} className="text-primary underline">
+                {card.phone_mobile}
               </a>
             )
           }

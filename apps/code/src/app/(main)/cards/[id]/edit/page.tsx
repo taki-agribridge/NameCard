@@ -40,6 +40,7 @@ export default async function EditCardPage({
           title: card.title ?? "",
           email: card.email ?? "",
           phone: card.phone ?? "",
+          phone_mobile: card.phone_mobile ?? "",
           address: card.address ?? "",
           received_at: card.received_at ?? "",
           memo: card.memo ?? "",

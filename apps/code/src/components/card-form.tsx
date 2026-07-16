@@ -15,6 +15,7 @@ export type CardFormValues = {
   title: string;
   email: string;
   phone: string;
+  phone_mobile: string;
   address: string;
   received_at: string;
   memo: string;
@@ -190,8 +191,16 @@ export function CardForm({
             className={inputClass}
           />
         </Field>
-        <Field label="電話番号" error={errors.phone}>
+        <Field label="電話番号（会社）" error={errors.phone}>
           <input type="tel" name="phone" defaultValue={initial?.phone ?? ""} className={inputClass} />
+        </Field>
+        <Field label="携帯番号" error={errors.phone_mobile}>
+          <input
+            type="tel"
+            name="phone_mobile"
+            defaultValue={initial?.phone_mobile ?? ""}
+            className={inputClass}
+          />
         </Field>
         <Field label="受領日" error={errors.received_at}>
           <input

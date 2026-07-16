@@ -26,6 +26,7 @@ export function NewCardFlow({ allTags }: { allTags: Tag[] }) {
               title: fields.title ?? "",
               email: fields.email ?? "",
               phone: fields.phone ?? "",
+              phone_mobile: fields.phone_mobile ?? "",
               address: fields.address ?? "",
             }
           : undefined

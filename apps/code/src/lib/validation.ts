@@ -13,6 +13,16 @@ export function todayInTokyo(): string {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
 }
 
+const phoneField = (label: string) =>
+  z.preprocess(
+    emptyToNull,
+    z
+      .string()
+      .max(20, `${label}は20文字以内で入力してください`)
+      .regex(/^[0-9+\-() ]+$/, `${label}に使えない文字が含まれています`)
+      .nullable(),
+  );
+
 const optionalText = (max: number, label: string) =>
   z.preprocess(
     emptyToNull,
@@ -44,14 +54,8 @@ export const cardSchema = z.object({
       .max(254, "メールアドレスは254文字以内で入力してください")
       .nullable(),
   ),
-  phone: z.preprocess(
-    emptyToNull,
-    z
-      .string()
-      .max(20, "電話番号は20文字以内で入力してください")
-      .regex(/^[0-9+\-() ]+$/, "電話番号に使えない文字が含まれています")
-      .nullable(),
-  ),
+  phone: phoneField("電話番号（会社）"),
+  phone_mobile: phoneField("携帯番号"),
   address: optionalText(200, "住所"),
   received_at: z.preprocess(
     emptyToNull,

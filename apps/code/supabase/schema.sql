@@ -21,6 +21,7 @@ create table cards (
   title text,
   email text,
   phone text,
+  phone_mobile text,
   address text,
   received_at date,
   memo text,

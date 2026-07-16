@@ -11,11 +11,14 @@ describe("parseOcrToolInput", () => {
       title: "部長",
       email: "taro@example.com",
       phone: "03-1234-5678",
+      phone_mobile: "090-1234-5678",
       address: "東京都千代田区1-1",
     });
     expect(fields.name).toBe("山田 太郎");
     expect(fields.department).toBeNull();
     expect(fields.email).toBe("taro@example.com");
+    expect(fields.phone).toBe("03-1234-5678");
+    expect(fields.phone_mobile).toBe("090-1234-5678");
   });
 
   it("空文字・文字列以外・欠落キーは null にする", () => {
