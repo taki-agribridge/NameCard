@@ -16,7 +16,9 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5 border-b border-line-light py-2.5 last:border-b-0 sm:flex-row sm:items-baseline">
       <dt className="w-32 shrink-0 text-xs font-bold text-muted">{label}</dt>
-      <dd className="text-sm text-ink">{value ?? <span className="text-faint">−</span>}</dd>
+      <dd className="min-w-0 break-words text-sm text-ink">
+        {value ?? <span className="text-faint">−</span>}
+      </dd>
     </div>
   );
 }

@@ -23,9 +23,9 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-white">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:gap-3 sm:px-4">
         <Link href="/" className="flex min-w-0 items-center gap-2">
-          <Image src="/logo-ab.png" alt="" width={28} height={28} />
+          <Image src="/logo-ab.png" alt="" width={28} height={28} className="shrink-0" />
           <span className="truncate text-sm font-black text-primary sm:text-base">
             アグリブリッジ 名刺管理
           </span>
@@ -33,23 +33,29 @@ export async function Header() {
         <div className="flex-1" />
         <Link
           href="/cards/new"
-          className="flex h-9 items-center gap-1 rounded-lg bg-cta px-3 text-sm font-bold text-white hover:opacity-90 sm:px-4"
+          className="flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-cta px-3 text-sm font-bold text-white hover:opacity-90 sm:px-4"
         >
           <span aria-hidden>＋</span>
           <span className="hidden sm:inline">新規登録</span>
           <span className="sm:hidden">登録</span>
         </Link>
         {isAdmin && (
-          <Link href="/admin" className="text-sm font-bold text-primary hover:underline">
+          <Link
+            href="/admin"
+            className="shrink-0 whitespace-nowrap text-sm font-bold text-primary hover:underline"
+          >
             管理
           </Link>
         )}
-        <div className="flex items-center gap-2 border-l border-line pl-3">
+        <div className="flex shrink-0 items-center gap-2 border-l border-line pl-2 sm:pl-3">
           <span className="hidden max-w-32 truncate text-sm text-sub sm:inline">
             {displayName}
           </span>
           <form action={logout}>
-            <button type="submit" className="text-sm text-muted hover:text-ink">
+            <button
+              type="submit"
+              className="whitespace-nowrap text-sm text-muted hover:text-ink"
+            >
               ログアウト
             </button>
           </form>
