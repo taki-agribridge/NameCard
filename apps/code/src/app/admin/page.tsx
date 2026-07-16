@@ -15,6 +15,20 @@ export default async function AdminUsersPage() {
       admin.from("profiles").select("id, display_name, role"),
     ]);
 
+  // listUsers のレスポンスには factors が含まれないため、MFA 登録状況は個別に取得する
+  const mfaByUserId = new Map<string, boolean>();
+  if (usersData) {
+    await Promise.all(
+      usersData.users.map(async (user) => {
+        const { data } = await admin.auth.admin.mfa.listFactors({ userId: user.id });
+        mfaByUserId.set(
+          user.id,
+          (data?.factors ?? []).some((f) => f.status === "verified"),
+        );
+      }),
+    );
+  }
+
   if (usersError || profilesError || !usersData || !profiles) {
     return (
       <main className="flex flex-col gap-4">
@@ -37,7 +51,7 @@ export default async function AdminUsersPage() {
         displayName: profile?.display_name ?? user.email?.split("@")[0] ?? "",
         role: (profile?.role ?? "member") as Role,
         status: resolveUserStatus(bannedUntil, user.last_sign_in_at ?? null),
-        mfaEnrolled: (user.factors ?? []).some((f) => f.status === "verified"),
+        mfaEnrolled: mfaByUserId.get(user.id) ?? false,
         lastSignInAt: user.last_sign_in_at ?? null,
         isSelf: user.id === me.userId,
       };

@@ -48,9 +48,14 @@ export async function Header() {
           </Link>
         )}
         <div className="flex shrink-0 items-center gap-2 border-l border-line pl-2 sm:pl-3">
-          <span className="hidden max-w-32 truncate text-sm text-sub sm:inline">
-            {displayName}
-          </span>
+          <Link
+            href="/settings"
+            title="アカウント設定"
+            className="shrink-0 text-sm text-sub hover:text-ink hover:underline"
+          >
+            <span className="hidden max-w-32 truncate sm:inline">{displayName}</span>
+            <span className="whitespace-nowrap sm:hidden">設定</span>
+          </Link>
           <form action={logout}>
             <button
               type="submit"
