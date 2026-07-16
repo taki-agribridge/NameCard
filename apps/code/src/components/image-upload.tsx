@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { extractCardInfo } from "@/actions/ocr";
 import type { OcrFields } from "@/lib/types";
 import { validateCardImage } from "@/lib/validation";
@@ -39,7 +39,9 @@ async function compressImage(file: File): Promise<File> {
 export function ImageUpload({ onDone }: { onDone: (outcome: UploadOutcome) => void }) {
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
   const [pending, startTransition] = useTransition();
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (file: File | null) => {
     setError(null);
@@ -47,6 +49,20 @@ export function ImageUpload({ onDone }: { onDone: (outcome: UploadOutcome) => vo
       if (prev) URL.revokeObjectURL(prev);
       return file ? URL.createObjectURL(file) : null;
     });
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (!file) return;
+    // フォーム送信時に FormData へ含まれるよう input 側にも反映する
+    if (inputRef.current) {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      inputRef.current.files = dt.files;
+    }
+    handleFile(file);
   };
 
   const handleSubmit = (formData: FormData) => {
@@ -82,7 +98,17 @@ export function ImageUpload({ onDone }: { onDone: (outcome: UploadOutcome) => vo
         <p className="rounded-lg bg-danger-light px-4 py-3 text-sm text-danger">{error}</p>
       )}
 
-      <label className="flex min-h-48 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line bg-white p-4 text-center hover:border-accent">
+      <label
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={handleDrop}
+        className={`flex min-h-48 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed bg-white p-4 text-center hover:border-accent ${
+          dragging ? "border-accent bg-accent-light" : "border-line"
+        }`}
+      >
         {preview ? (
           // eslint-disable-next-line @next/next/no-img-element -- ローカル Blob URL のプレビュー
           <img src={preview} alt="名刺のプレビュー" className="max-h-64 rounded-lg" />
@@ -90,9 +116,13 @@ export function ImageUpload({ onDone }: { onDone: (outcome: UploadOutcome) => vo
           <>
             <span className="text-sm font-bold text-primary">名刺の写真を選択</span>
             <span className="text-xs text-muted">スマホではカメラで撮影できます</span>
+            <span className="hidden text-xs text-muted sm:inline">
+              ここに画像をドラッグ＆ドロップでも OK
+            </span>
           </>
         )}
         <input
+          ref={inputRef}
           type="file"
           name="image"
           accept="image/*"
