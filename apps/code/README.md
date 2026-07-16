@@ -20,6 +20,7 @@
    - Authentication → Providers: Google OAuth（Google Cloud Console のクライアント ID / シークレット）
    - Authentication → Sign In / Up: メールのセルフサインアップを無効化
    - MFA: TOTP を有効化
+   - Authentication → URL Configuration: Site URL を本番 URL に設定し、Redirect URLs に `<本番URL>/auth/confirm` と `http://localhost:3000/auth/confirm` を追加
 3. `.env.local.example` をコピーして `.env.local` を作成し、値を設定
 4. 依存関係のインストールと起動
 
@@ -52,3 +53,4 @@ npm run build       # 本番ビルド
 
 - `npm audit` の moderate 2 件は Next.js 同梱 postcss の上流問題（ビルド時のみ・アプリ実行時影響なし）。Next.js の更新で解消予定
 - 名刺登録を確定せず離脱した場合、アップロード済み画像が Storage に残る（設計書どおり MVP では許容）
+- 招待メールは Supabase 標準テンプレート（英語）のまま。文面のカスタマイズにはカスタム SMTP（例: Resend）の設定が必要。標準メーラーは送信レート制限が厳しいため、招待は少人数ずつ行うこと

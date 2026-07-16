@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { requireAdmin } from "@/lib/admin-guard";
 import { hasOtherAdmin } from "@/lib/admin-users";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -10,6 +11,12 @@ import { inviteUserSchema, updateUserSchema } from "@/lib/validation";
 export type AdminActionResult = { success: string } | { error: string };
 
 const GENERIC_ERROR = "操作に失敗しました。時間をおいて再試行してください";
+
+// 招待メールのリンク検証後の着地先（/auth/confirm がセッションを確立する）
+async function inviteRedirectTo(): Promise<string | undefined> {
+  const origin = (await headers()).get("origin");
+  return origin ? `${origin}/auth/confirm` : undefined;
+}
 
 // 招待（docs/06 §4）
 export async function inviteUser(email: string, role: Role): Promise<AdminActionResult> {
@@ -34,8 +41,10 @@ export async function inviteUser(email: string, role: Role): Promise<AdminAction
     return { error: "このメールアドレスは既に登録されています" };
   }
 
-  const { data: invited, error: inviteError } =
-    await admin.auth.admin.inviteUserByEmail(normalized);
+  const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(
+    normalized,
+    { redirectTo: await inviteRedirectTo() },
+  );
   if (inviteError || !invited.user) {
     console.error("inviteUser invite failed:", inviteError);
     return { error: GENERIC_ERROR };
@@ -67,7 +76,9 @@ export async function resendInvite(userId: string): Promise<AdminActionResult> {
   }
   if (data.user.last_sign_in_at) return { error: "このユーザーは既にログイン済みです" };
 
-  const { error: inviteError } = await admin.auth.admin.inviteUserByEmail(data.user.email);
+  const { error: inviteError } = await admin.auth.admin.inviteUserByEmail(data.user.email, {
+    redirectTo: await inviteRedirectTo(),
+  });
   if (inviteError) {
     console.error("resendInvite failed:", inviteError);
     return { error: GENERIC_ERROR };
