@@ -52,7 +52,7 @@ export function InviteDialog({
               type="email"
               name="email"
               required
-              placeholder="taro@agribridge.co.jp"
+              placeholder="taro@agri-bridge.co.jp"
               className="h-10 rounded-lg border border-line bg-white px-3 text-sm text-ink outline-none focus:border-accent"
             />
           </label>
