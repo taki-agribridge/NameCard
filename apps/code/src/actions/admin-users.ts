@@ -12,6 +12,17 @@ export type AdminActionResult = { success: string } | { error: string };
 
 const GENERIC_ERROR = "操作に失敗しました。時間をおいて再試行してください";
 
+// Supabase 標準メールは 1 時間に 2 通まで。上限到達はユーザーに理由を伝える
+function mailErrorMessage(error: { code?: string } | null): string {
+  if (error?.code === "over_email_send_rate_limit") {
+    return "メール送信の上限に達しました（標準設定では1時間に2通まで）。1時間ほど待ってから再試行してください";
+  }
+  if (error?.code === "email_exists") {
+    return "このメールアドレスは既に登録されています";
+  }
+  return GENERIC_ERROR;
+}
+
 // 招待メールのリンク検証後の着地先（/auth/confirm がセッションを確立する）
 async function inviteRedirectTo(): Promise<string | undefined> {
   const origin = (await headers()).get("origin");
@@ -47,7 +58,7 @@ export async function inviteUser(email: string, role: Role): Promise<AdminAction
   );
   if (inviteError || !invited.user) {
     console.error("inviteUser invite failed:", inviteError);
-    return { error: GENERIC_ERROR };
+    return { error: mailErrorMessage(inviteError) };
   }
 
   const { error: profileError } = await admin.from("profiles").insert({
@@ -81,7 +92,7 @@ export async function resendInvite(userId: string): Promise<AdminActionResult> {
   });
   if (inviteError) {
     console.error("resendInvite failed:", inviteError);
-    return { error: GENERIC_ERROR };
+    return { error: mailErrorMessage(inviteError) };
   }
 
   return { success: "招待メールを再送しました" };
