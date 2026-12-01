@@ -15,13 +15,15 @@
 
 ## セットアップ
 
+Supabase 側の作業（差分の当て方・確認・戻し方、ダッシュボードの設定）の詳細は `../../docs/07_Supabase作業手順書.md` を正とする。
+
 1. Supabase プロジェクトを作成し、SQL エディタで `supabase/schema.sql` を適用
    - 既に動いている DB には `supabase/migrations/` の差分を日付順に適用する（2026-12-01: DB 側でも 2段階認証済みの社員だけに名刺・画像を見せる `20261201_rls_members_aal2.sql`）
 2. Supabase ダッシュボードで以下を設定
    - Authentication → Providers: Google OAuth（Google Cloud Console のクライアント ID / シークレット）
    - Authentication → Sign In / Up: メールのセルフサインアップを無効化
    - MFA: TOTP を有効化
-   - Authentication → URL Configuration: Site URL を本番 URL に設定し、Redirect URLs に `<本番URL>/auth/confirm` と `http://localhost:3000/auth/confirm` を追加
+   - Authentication → URL Configuration: Site URL を本番 URL に設定し、Redirect URLs に `<本番URL>/auth/callback`・`<本番URL>/auth/confirm`・`http://localhost:3000/auth/callback`・`http://localhost:3000/auth/confirm` を追加（callback は Google ログイン、confirm は招待メールの戻り先）
 3. `.env.local.example` をコピーして `.env.local` を作成し、値を設定
 4. 依存関係のインストールと起動
 
