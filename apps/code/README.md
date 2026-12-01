@@ -58,7 +58,8 @@ npm run build       # 本番ビルド
 
 ## デプロイ（Vercel）
 
-- Root Directory: `apps/code`
+- アグリブリッジの Vercel チーム（Agri-Bridge）のプロジェクト `namecard`。滝川さん個人の Vercel からの移管の手順と残りの作業は `docs/09_Vercel移管手順書.md`
+- Root Directory: `apps/code`、関数のリージョン: 東京（hnd1。プロジェクトの設定）
 - 環境変数: `.env.local.example` の 5 変数を設定（`SUPABASE_SERVICE_ROLE_KEY` と `ANTHROPIC_API_KEY` はサーバー専用）
 
 ## 既知の制約

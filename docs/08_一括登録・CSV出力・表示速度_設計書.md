@@ -78,7 +78,7 @@
 体感の遅さの多くは、Vercel の関数と Supabase の置き場所が離れていることから来る可能性が高い。1 画面で Supabase と 3〜5 回やり取りするため、日米をまたぐと 1 回あたり 150ms 前後が積み重なる。
 
 1. Supabase のリージョン: Project Settings → General。Tokyo（ap-northeast-1）であること
-2. Vercel の関数のリージョン: Project → Settings → Functions → Function Region。Supabase と同じ東京（hnd1）にする。既定はワシントン D.C.（iad1）
+2. Vercel の関数のリージョン: Project → Settings → Functions → Function Region。Supabase と同じ東京（hnd1）にする。既定はワシントン D.C.（iad1）。会社のチームの `namecard` は 2026-12-02 に hnd1 にした（09_Vercel移管手順書.md）
 3. Supabase の JWT 署名鍵: 4-1 のとおり非対称鍵にする
 
 2 を変えると次のデプロイから効く。
