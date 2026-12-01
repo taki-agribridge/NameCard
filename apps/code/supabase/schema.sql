@@ -71,16 +71,42 @@ alter table cards     enable row level security;
 alter table tags      enable row level security;
 alter table card_tags enable row level security;
 
--- 名刺・タグ: 認証済みユーザーは全操作可（社内共有前提）
-create policy "authenticated all" on cards     for all to authenticated using (true) with check (true);
-create policy "authenticated all" on tags      for all to authenticated using (true) with check (true);
-create policy "authenticated all" on card_tags for all to authenticated using (true) with check (true);
+-- 社員かどうか（aal2 かつ profiles に行がある）。DB 側でも 2段階認証を必須にする
+-- （migrations/20261201_rls_members_aal2.sql の理由を参照）
+-- security definer: profiles の RLS を経由せずに確かめる（ポリシーの再帰を避ける）
+create or replace function public.is_member() returns boolean
+language sql stable security definer set search_path = ''
+as $$
+  select coalesce((select auth.jwt() ->> 'aal'), '') = 'aal2'
+     and exists (select 1 from public.profiles p where p.id = (select auth.uid()));
+$$;
 
--- profiles: 参照は全員可、作成・更新は自分の行のみ。削除ポリシーなし（service_role のみ）
-create policy "profiles select"     on profiles for select to authenticated using (true);
-create policy "profiles insert own" on profiles for insert to authenticated with check (id = auth.uid());
+revoke execute on function public.is_member() from public, anon;
+grant execute on function public.is_member() to authenticated;
+
+-- 名刺・タグ: 社員（aal2 かつ profiles あり）は全操作可（社内共有前提）
+create policy "members all" on cards     for all to authenticated
+  using (public.is_member()) with check (public.is_member());
+create policy "members all" on tags      for all to authenticated
+  using (public.is_member()) with check (public.is_member());
+create policy "members all" on card_tags for all to authenticated
+  using (public.is_member()) with check (public.is_member());
+
+-- profiles: 自分の行は aal1 でも参照可（Google ログイン直後のコールバック用）、他人の行は社員のみ。
+-- 自分の行を作れるのは会社ドメインの Google アカウントだけ（招待ユーザーは管理画面が service_role で作る）。
+-- ドメインを変えるときは NEXT_PUBLIC_ALLOWED_GOOGLE_DOMAIN と合わせてここも直す。
+-- 削除ポリシーなし（service_role のみ）
+create policy "profiles select" on profiles for select to authenticated
+  using (id = (select auth.uid()) or public.is_member());
+create policy "profiles insert own" on profiles for insert to authenticated
+  with check (
+    id = (select auth.uid())
+    and (select auth.jwt() -> 'app_metadata' ->> 'provider') = 'google'
+    and lower(coalesce((select auth.jwt() ->> 'email'), '')) like '%@agri-bridge.co.jp'
+  );
 create policy "profiles update own" on profiles for update to authenticated
-  using (id = auth.uid()) with check (id = auth.uid());
+  using (id = (select auth.uid()) and public.is_member())
+  with check (id = (select auth.uid()));
 
 -- 列レベル権限: 一般ユーザーが更新できるのは display_name のみ（role の自己昇格を防止）
 revoke update on profiles from authenticated;
@@ -92,9 +118,12 @@ grant update (display_name) on profiles to authenticated;
 
 insert into storage.buckets (id, name, public) values ('card-images', 'card-images', false);
 
-create policy "authenticated read"   on storage.objects for select to authenticated using (bucket_id = 'card-images');
-create policy "authenticated insert" on storage.objects for insert to authenticated with check (bucket_id = 'card-images');
-create policy "authenticated delete" on storage.objects for delete to authenticated using (bucket_id = 'card-images');
+create policy "members read card-images"   on storage.objects for select to authenticated
+  using (bucket_id = 'card-images' and public.is_member());
+create policy "members insert card-images" on storage.objects for insert to authenticated
+  with check (bucket_id = 'card-images' and public.is_member());
+create policy "members delete card-images" on storage.objects for delete to authenticated
+  using (bucket_id = 'card-images' and public.is_member());
 
 -- ---------------------------------------------------------------
 -- ブートストラップ: 初代 admin の付与（初回ログイン後に手動実行）

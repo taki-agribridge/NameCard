@@ -16,6 +16,7 @@
 ## セットアップ
 
 1. Supabase プロジェクトを作成し、SQL エディタで `supabase/schema.sql` を適用
+   - 既に動いている DB には `supabase/migrations/` の差分を日付順に適用する（2026-12-01: DB 側でも 2段階認証済みの社員だけに名刺・画像を見せる `20261201_rls_members_aal2.sql`）
 2. Supabase ダッシュボードで以下を設定
    - Authentication → Providers: Google OAuth（Google Cloud Console のクライアント ID / シークレット）
    - Authentication → Sign In / Up: メールのセルフサインアップを無効化
@@ -51,6 +52,8 @@ npm run build       # 本番ビルド
 
 ## 既知の制約
 
-- `npm audit` の moderate 2 件は Next.js 同梱 postcss の上流問題（ビルド時のみ・アプリ実行時影響なし）。Next.js の更新で解消予定
+- `npm audit --omit=dev` で残る 2 件（`source-map-js`・`baseline-browser-mapping`）はビルド時にだけ使う依存で、アプリ実行時には影響しない（2026-12-01 時点。Next.js 16.4.6）
+- 会社ドメインのドメイン名は `NEXT_PUBLIC_ALLOWED_GOOGLE_DOMAIN` と `supabase/schema.sql` の `profiles insert own` ポリシーの 2 か所にある。変えるときは両方直す
+- 無効化したユーザーも、発行済みのアクセストークンの有効期限（標準 1 時間）までは DB に届く。即時に止めたいときは削除する
 - 名刺登録を確定せず離脱した場合、アップロード済み画像が Storage に残る（設計書どおり MVP では許容）
 - 招待メールは Supabase 標準テンプレート（英語）のまま。文面のカスタマイズにはカスタム SMTP（例: Resend）の設定が必要。標準メーラーは送信レート制限が厳しいため、招待は少人数ずつ行うこと
