@@ -20,9 +20,9 @@ describe("escapeCsvCell", () => {
     expect(escapeCsvCell("+cmd")).toBe("'+cmd");
   });
 
-  it("電話番号は数式扱いしない", () => {
-    expect(escapeCsvCell("+81-90-1234-5678")).toBe("+81-90-1234-5678");
-    expect(escapeCsvCell("-")).toBe("-");
+  it("+ で始まる国際電話番号も Excel に計算されないよう ' を前置する", () => {
+    expect(escapeCsvCell("+81-90-1234-5678")).toBe("'+81-90-1234-5678");
+    expect(escapeCsvCell("03-1234-5678")).toBe("03-1234-5678");
   });
 });
 

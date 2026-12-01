@@ -14,9 +14,17 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function GET(request: NextRequest) {
   const supabase = await createClient();
-  const user = await getUserClaims(supabase);
+  const claims = await getUserClaims(supabase);
   // proxy と RLS でも止まるが、ここでも 2段階認証済みであることを確かめる
-  if (!user || user.aal !== "aal2") {
+  if (!claims || claims.aal !== "aal2") {
+    return new Response("権限がありません", { status: 401 });
+  }
+  // 全件を持ち出せる操作なので、管理画面で無効化された人を JWT の期限切れを待たずに止める
+  // （getClaims は手元の検証だけで、Auth サーバー上の無効化を知らない）
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user || (user.banned_until && new Date(user.banned_until) > new Date())) {
     return new Response("権限がありません", { status: 401 });
   }
 
@@ -32,7 +40,12 @@ export async function GET(request: NextRequest) {
   }
 
   const cards: CardListItem[] = [];
-  for (let from = 0; from < MAX_ROWS; from += BATCH) {
+  let truncated = false;
+  for (let from = 0; ; from += BATCH) {
+    if (from >= MAX_ROWS) {
+      truncated = true;
+      break;
+    }
     let query = cardListQuery(supabase, params);
     if (ids.length > 0) query = query.in("id", ids);
     const { data, error } = await query.range(from, from + BATCH - 1);
@@ -47,6 +60,8 @@ export async function GET(request: NextRequest) {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="cards.csv"; filename*=UTF-8''${encodeURIComponent(fileName)}`,
       "Cache-Control": "no-store",
+      // 上限で打ち切ったことを画面に知らせる
+      "X-Cards-Truncated": truncated ? String(MAX_ROWS) : "0",
     },
   });
 }

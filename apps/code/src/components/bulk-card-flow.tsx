@@ -138,14 +138,28 @@ export function BulkCardFlow({ allTags }: { allTags: Tag[] }) {
     return added;
   };
 
-  const remove = (key: string) =>
+  // 外した名刺・画面を離れたあとの名刺は、まだ読み取っていなければ読み取らない
+  // （読まずに済めば、画像のアップロードと OCR の料金がかからない）
+  const cancelledRef = useRef(new Set<string>());
+  const unmountedRef = useRef(false);
+  useEffect(() => {
+    unmountedRef.current = false;
+    return () => {
+      unmountedRef.current = true;
+    };
+  }, []);
+
+  const remove = (key: string) => {
+    cancelledRef.current.add(key);
     setItems((prev) => {
       const target = prev.find((it) => it.key === key);
       if (target) URL.revokeObjectURL(target.preview);
       return prev.filter((it) => it.key !== key);
     });
+  };
 
   const readOne = async (item: Item) => {
+    if (unmountedRef.current || cancelledRef.current.has(item.key)) return;
     update(item.key, { status: "reading" });
     try {
       const formData = new FormData();
@@ -189,7 +203,10 @@ export function BulkCardFlow({ allTags }: { allTags: Tag[] }) {
   };
 
   const restart = () => {
-    items.forEach((it) => URL.revokeObjectURL(it.preview));
+    items.forEach((it) => {
+      cancelledRef.current.add(it.key);
+      URL.revokeObjectURL(it.preview);
+    });
     setItems([]);
     setSaveError(null);
     setSelectError(null);
@@ -238,9 +255,15 @@ export function BulkCardFlow({ allTags }: { allTags: Tag[] }) {
             case "created":
               return { ...it, status: "created", createdId: r.id, fieldErrors: {}, error: null };
             case "duplicates":
-              return { ...it, status: "duplicates", duplicates: r.duplicates, fieldErrors: {} };
+              return {
+                ...it,
+                status: "duplicates",
+                duplicates: r.duplicates,
+                fieldErrors: {},
+                error: null,
+              };
             case "invalid":
-              return { ...it, status: "invalid", fieldErrors: r.fieldErrors };
+              return { ...it, status: "invalid", fieldErrors: r.fieldErrors, error: null };
             default:
               return { ...it, status: "error", error: r.error };
           }

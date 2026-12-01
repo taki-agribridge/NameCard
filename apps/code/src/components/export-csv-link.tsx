@@ -49,7 +49,12 @@ export function ExportCsvLink({
       a.href = url;
       a.download = csvFileName();
       a.click();
-      URL.revokeObjectURL(url);
+      // すぐに解放するとダウンロードが始まらないブラウザがあるため、少し待つ
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      const truncated = res.headers.get("x-cards-truncated");
+      if (truncated && truncated !== "0") {
+        setError(`件数が多いため先頭の ${truncated} 件だけを出力しました。条件で絞ってください`);
+      }
     } catch {
       setError("CSV の出力に失敗しました");
     } finally {

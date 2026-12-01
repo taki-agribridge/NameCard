@@ -2,13 +2,12 @@ import { formatDate, formatDateTime } from "@/lib/format";
 import type { CardListItem } from "@/lib/types";
 
 // Excel で開いたときに数式として評価されないよう、先頭が = + - @ の値は ' を前置する。
-// ただし +81-90-... や -（ハイフンだけ）のような電話番号・記号は数式にならないのでそのまま出す
+// +81-90-1234-5678 のような国際電話番号も、前置しないと Excel が引き算として計算してしまう
 const FORMULA_START = /^[=+\-@\t\r]/;
-const PHONE_LIKE = /^[+\-]?[0-9()\- ]+$/;
 
 export function escapeCsvCell(value: string | null | undefined): string {
   let v = value ?? "";
-  if (FORMULA_START.test(v) && !PHONE_LIKE.test(v)) v = `'${v}`;
+  if (FORMULA_START.test(v)) v = `'${v}`;
   if (/[",\r\n]/.test(v)) v = `"${v.replace(/"/g, '""')}"`;
   return v;
 }
