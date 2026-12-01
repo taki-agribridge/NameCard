@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkPending } from "@/components/top-progress";
 import { listHref, pageWindow, type ListParams } from "@/lib/list-params";
 
 export function Pagination({ params, total }: { params: ListParams; total: number }) {
@@ -13,6 +14,7 @@ export function Pagination({ params, total }: { params: ListParams; total: numbe
           className="flex h-9 items-center rounded-lg border border-line bg-white px-3 text-sm text-sub hover:bg-paper"
         >
           前へ
+          <LinkPending />
         </Link>
       ) : (
         <span className="flex h-9 items-center rounded-lg border border-line-light px-3 text-sm text-faint">
@@ -40,6 +42,7 @@ export function Pagination({ params, total }: { params: ListParams; total: numbe
             className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white text-sm text-sub hover:bg-paper"
           >
             {page}
+            <LinkPending />
           </Link>
         ),
       )}
@@ -50,6 +53,7 @@ export function Pagination({ params, total }: { params: ListParams; total: numbe
           className="flex h-9 items-center rounded-lg border border-line bg-white px-3 text-sm text-sub hover:bg-paper"
         >
           次へ
+          <LinkPending />
         </Link>
       ) : (
         <span className="flex h-9 items-center rounded-lg border border-line-light px-3 text-sm text-faint">

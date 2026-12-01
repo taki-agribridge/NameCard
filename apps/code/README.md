@@ -13,6 +13,15 @@
 - `src/middleware.ts` → `src/proxy.ts`（Next.js 16 で Middleware が Proxy に改称されたため）
 - `tailwind.config.ts` → `src/app/globals.css` の `@theme`（Tailwind v4 の CSS ベース設定）
 
+## 主な機能
+
+- 名刺の写真から OCR で登録（1 枚ずつ / 30 枚までまとめて）、一覧・検索・タグ・編集・削除
+- 一覧の検索結果や選んだ名刺の CSV 出力（Excel でそのまま開ける形式）
+- 管理画面（ユーザーの招待・権限・無効化）
+
+一括登録・CSV 出力・読み込み中の表示・表示速度の設計は `../../docs/08_一括登録・CSV出力・表示速度_設計書.md`。
+**表示が遅いときは、まず同書 4-2 の Vercel と Supabase のリージョン・JWT 署名鍵を確かめる。**
+
 ## セットアップ
 
 Supabase 側の作業（差分の当て方・確認・戻し方、ダッシュボードの設定）の詳細は `../../docs/07_Supabase作業手順書.md` を正とする。

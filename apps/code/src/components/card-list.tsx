@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { deleteCards } from "@/actions/cards";
+import { ExportCsvLink } from "@/components/export-csv-link";
+import { Spinner } from "@/components/spinner";
+import { LinkPending, TopProgress } from "@/components/top-progress";
 import { formatDate } from "@/lib/format";
 import { listHref, nextSort, type ListParams, type SortKey } from "@/lib/list-params";
 import type { CardListItem } from "@/lib/types";
@@ -22,6 +25,7 @@ function SortHeader({
     <Link href={listHref(params, nextSort(params, sortKey))} className="hover:underline">
       {label}
       {active && <span aria-hidden> {params.order === "asc" ? "▲" : "▼"}</span>}
+      <LinkPending />
     </Link>
   );
 }
@@ -33,6 +37,8 @@ export function CardList({ items, params }: { items: CardListItem[]; params: Lis
     null,
   );
   const [pending, startTransition] = useTransition();
+  const [navigating, startNavigation] = useTransition();
+  const open = (id: string) => startNavigation(() => router.push(`/cards/${id}`));
 
   const toggle = (id: string) => {
     setSelected((prev) => {
@@ -73,6 +79,7 @@ export function CardList({ items, params }: { items: CardListItem[]; params: Lis
 
   return (
     <div className="flex flex-col gap-3">
+      {navigating && <TopProgress />}
       {message && (
         <p
           className={`rounded-lg px-4 py-3 text-sm ${
@@ -115,7 +122,8 @@ export function CardList({ items, params }: { items: CardListItem[]; params: Lis
             {items.map((card) => (
               <tr
                 key={card.id}
-                onClick={() => router.push(`/cards/${card.id}`)}
+                onClick={() => open(card.id)}
+                onMouseEnter={() => router.prefetch(`/cards/${card.id}`)}
                 className="cursor-pointer border-t border-line-light hover:bg-paper"
               >
                 <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}>
@@ -191,6 +199,7 @@ export function CardList({ items, params }: { items: CardListItem[]; params: Lis
                   {formatDate(card.created_at)}
                 </span>
               </div>
+              <LinkPending />
             </Link>
           </div>
         ))}
@@ -209,12 +218,14 @@ export function CardList({ items, params }: { items: CardListItem[]; params: Lis
               選択解除
             </button>
             <div className="flex-1" />
+            <ExportCsvLink params={params} ids={[...selected]} label="CSV 出力" variant="solid" />
             <button
               type="button"
               onClick={bulkDelete}
               disabled={pending}
-              className="h-10 rounded-lg bg-danger px-5 text-sm font-bold text-white hover:opacity-90 disabled:opacity-50"
+              className="flex h-10 items-center gap-2 rounded-lg bg-danger px-5 text-sm font-bold text-white hover:opacity-90 disabled:opacity-50"
             >
+              {pending && <Spinner />}
               {pending ? "削除中..." : "削除"}
             </button>
           </div>

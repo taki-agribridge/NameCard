@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, useTransition } from "react";
 import type { CreateCardResult } from "@/actions/cards";
+import { Spinner } from "@/components/spinner";
 import { formatDate } from "@/lib/format";
 import type { DuplicateCandidate, Tag } from "@/lib/types";
 import { todayInTokyo } from "@/lib/validation";
@@ -280,8 +281,9 @@ export function CardForm({
         <button
           type="submit"
           disabled={pending}
-          className="h-11 rounded-lg bg-cta px-8 text-sm font-bold text-white hover:opacity-90 disabled:opacity-50"
+          className="flex h-11 items-center gap-2 rounded-lg bg-cta px-8 text-sm font-bold text-white hover:opacity-90 disabled:opacity-50"
         >
+          {pending && <Spinner />}
           {pending ? "保存中..." : submitLabel}
         </button>
         <Link href={cancelHref} className="text-sm text-muted underline hover:text-ink">

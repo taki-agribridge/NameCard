@@ -141,6 +141,8 @@ commit;
 | Authentication → Multi-Factor | TOTP（App Authenticator）を有効 | 2段階認証を必須にしているため |
 | Authentication → URL Configuration | Site URL に本番 URL。Redirect URLs に `<本番URL>/auth/callback`、`<本番URL>/auth/confirm`、`http://localhost:3000/auth/callback`、`http://localhost:3000/auth/confirm` | Google ログインと招待メールの戻り先 |
 | Authentication → Emails | 標準テンプレート（英語）のまま。1 時間に 2 通まで | 文面を変えるにはカスタム SMTP が要る（README の既知の制約） |
+| Project Settings → JWT Keys（Signing Keys） | 非対称鍵（ECC 推奨）に切り替える | アプリがログインの確認を手元で済ませられ、画面の表示が速くなる（08_一括登録・CSV出力・表示速度_設計書.md の 4-1）。切り替え後もしばらくは旧鍵で発行済みのトークンが有効なので、ログイン中の人が締め出されることはない |
+| Project Settings → General | リージョンが Tokyo（ap-northeast-1）であること | Vercel の関数のリージョン（東京 hnd1）と揃える。離れていると画面が遅い（08 の 4-2） |
 
 Google でのログインは、会社ドメイン以外のアカウントでも Supabase 上にユーザーが作られる（アプリがすぐログアウトさせる）。DB 側は 2026-12-01 の変更で、そうしたユーザーには何も見せないようにしてある。Authentication → Users に知らないユーザーが増えていたら削除してよい。
 

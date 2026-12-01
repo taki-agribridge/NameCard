@@ -79,6 +79,9 @@ export const cardSchema = z.object({
 
 export type CardInput = z.infer<typeof cardSchema>;
 
+// 一括登録で一度に扱える枚数（docs/08）
+export const BULK_MAX = 30;
+
 export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic"];
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 

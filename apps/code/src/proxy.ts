@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { getUserClaims } from "@/lib/supabase/claims";
 import { createProxyClient } from "@/lib/supabase/proxy";
 
 // 認証ガード（docs/03 §7）。Next.js 16 では middleware を proxy と呼ぶ
@@ -6,9 +7,8 @@ export async function proxy(request: NextRequest) {
   const { supabase, getResponse } = createProxyClient(request);
   const path = request.nextUrl.pathname;
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getUser() は毎リクエスト Auth サーバーへ往復するため、JWT の署名検証（getClaims）で代える
+  const user = await getUserClaims(supabase);
 
   const redirectTo = (dest: string) => {
     const url = request.nextUrl.clone();

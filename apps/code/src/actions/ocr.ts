@@ -1,6 +1,7 @@
 "use server";
 
 import { extractFieldsFromImage } from "@/lib/ocr";
+import { getUserClaims } from "@/lib/supabase/claims";
 import { createClient } from "@/lib/supabase/server";
 import type { OcrFields } from "@/lib/types";
 import { validateCardImage } from "@/lib/validation";
@@ -27,9 +28,7 @@ export async function extractCardInfo(formData: FormData): Promise<ExtractResult
   if (invalid) return { imagePath: null, fields: null, error: invalid };
 
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getUserClaims(supabase);
   if (!user) return { imagePath: null, fields: null, error: "権限がありません" };
 
   const path = `${crypto.randomUUID()}.${EXTENSIONS[file.type] ?? "jpg"}`;

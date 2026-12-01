@@ -1,6 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useTransition } from "react";
+import { TopProgress } from "@/components/top-progress";
 import { listHref, SORT_KEYS, type ListParams, type SortKey } from "@/lib/list-params";
 import type { Tag } from "@/lib/types";
 
@@ -12,14 +14,18 @@ const SORT_LABELS: Record<SortKey, string> = {
 
 export function SearchBar({ params, tags }: { params: ListParams; tags: Tag[] }) {
   const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  // 検索・絞り込み・並び替えは同じ画面のまま中身だけ入れ替わるので、待つ間は上端にバーを出す
+  const go = (href: string) => startTransition(() => router.push(href));
 
   return (
     <div className="flex flex-wrap items-center gap-2">
+      {pending && <TopProgress />}
       <form
         className="min-w-0 flex-1 sm:max-w-xs"
         action={(formData) => {
           const q = String(formData.get("q") ?? "").trim();
-          router.push(listHref(params, { q: q || null, page: 1 }));
+          go(listHref(params, { q: q || null, page: 1 }));
         }}
       >
         <input
@@ -33,7 +39,7 @@ export function SearchBar({ params, tags }: { params: ListParams; tags: Tag[] })
 
       <select
         value={params.tag ?? ""}
-        onChange={(e) => router.push(listHref(params, { tag: e.target.value || null, page: 1 }))}
+        onChange={(e) => go(listHref(params, { tag: e.target.value || null, page: 1 }))}
         className="h-10 rounded-lg border border-line bg-white px-2 text-sm text-sub outline-none focus:border-accent"
         aria-label="タグで絞り込み"
       >
@@ -49,7 +55,7 @@ export function SearchBar({ params, tags }: { params: ListParams; tags: Tag[] })
         value={`${params.sort}:${params.order}`}
         onChange={(e) => {
           const [sort, order] = e.target.value.split(":") as [SortKey, "asc" | "desc"];
-          router.push(listHref(params, { sort, order, page: 1 }));
+          go(listHref(params, { sort, order, page: 1 }));
         }}
         className="h-10 rounded-lg border border-line bg-white px-2 text-sm text-sub outline-none focus:border-accent sm:hidden"
         aria-label="並び替え"

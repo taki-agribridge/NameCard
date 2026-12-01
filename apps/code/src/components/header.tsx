@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { logout } from "@/actions/auth";
+import { LinkPending } from "@/components/top-progress";
+import { getUserClaims } from "@/lib/supabase/claims";
 import { createClient } from "@/lib/supabase/server";
 
 export async function Header() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getUserClaims(supabase);
 
   let displayName = "";
   let isAdmin = false;
@@ -29,6 +29,7 @@ export async function Header() {
           <span className="truncate text-sm font-black text-primary sm:text-base">
             アグリブリッジ 名刺管理
           </span>
+          <LinkPending />
         </Link>
         <div className="flex-1" />
         <Link
@@ -38,6 +39,7 @@ export async function Header() {
           <span aria-hidden>＋</span>
           <span className="hidden sm:inline">新規登録</span>
           <span className="sm:hidden">登録</span>
+          <LinkPending />
         </Link>
         {isAdmin && (
           <Link
@@ -45,6 +47,7 @@ export async function Header() {
             className="shrink-0 whitespace-nowrap text-sm font-bold text-primary hover:underline"
           >
             管理
+            <LinkPending />
           </Link>
         )}
         <div className="flex shrink-0 items-center gap-2 border-l border-line pl-2 sm:pl-3">
@@ -55,6 +58,7 @@ export async function Header() {
           >
             <span className="hidden max-w-32 truncate sm:inline">{displayName}</span>
             <span className="whitespace-nowrap sm:hidden">設定</span>
+            <LinkPending />
           </Link>
           <form action={logout}>
             <button

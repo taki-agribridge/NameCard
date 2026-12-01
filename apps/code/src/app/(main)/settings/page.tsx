@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DisplayNameForm, PasswordForm } from "@/components/account-settings-forms";
+import { getUserClaims } from "@/lib/supabase/claims";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "アカウント設定 | アグリブリッジ 名刺管理" };
 
 export default async function SettingsPage() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getUserClaims(supabase);
   if (!user) redirect("/login");
 
   const { data: profile } = await supabase
