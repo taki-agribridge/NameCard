@@ -33,9 +33,9 @@ Vercel → Agri-Bridge → `namecard` → Settings → Environment Variables で
 
 | 名前 | 値の取り先 | 備考 |
 |------|------|------|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API の Project URL | |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | 同じ画面の anon（public）key | |
-| `SUPABASE_SERVICE_ROLE_KEY` | 同じ画面の service_role key | Sensitive にする。`NEXT_PUBLIC_` を付けない |
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://<プロジェクトID>.supabase.co`。プロジェクト ID はダッシュボードのアドレス（`supabase.com/dashboard/project/<プロジェクトID>`）の末尾。画面上端の「Connect」や Project Settings → Data API にも出る | |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API Keys の「Legacy API Keys」タブの anon（public） | |
+| `SUPABASE_SERVICE_ROLE_KEY` | 同じタブの service_role（Reveal で表示） | Sensitive にする。`NEXT_PUBLIC_` を付けない |
 | `ANTHROPIC_API_KEY` | **会社の** Anthropic Console で新しく発行する | Sensitive にする。滝川さんのキーを使い回さない |
 
 入れたら、手元の `NameCard` フォルダで次を実行して本番に配置し直す（GitHub と連携するまでの間は、更新のたびにこれを行う）。

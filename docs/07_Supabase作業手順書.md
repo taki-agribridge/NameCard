@@ -30,7 +30,7 @@
 2. SQL Editor を開き、`apps/code/supabase/schema.sql` の中身を全部貼って Run する
    - `schema.sql` は最新の状態に保ってあるので、`migrations/` のファイルは当てなくてよい
 3. 5 章の認証の設定を行う
-4. Project Settings → API（または Data API）から次の値を控え、Vercel またはローカルの `.env.local` に入れる
+4. 次の値を控え（Project URL は `https://<プロジェクトID>.supabase.co` で、Project Settings → Data API か画面上端の「Connect」に出る。キーは Project Settings → API Keys の「Legacy API Keys」タブ）、Vercel またはローカルの `.env.local` に入れる
    - Project URL → `NEXT_PUBLIC_SUPABASE_URL`
    - anon（public）key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - service_role key → `SUPABASE_SERVICE_ROLE_KEY`（サーバー専用。他人に渡さない）
